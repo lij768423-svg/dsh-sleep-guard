@@ -1,7 +1,7 @@
 {
   "name": "dsh-sleep-guard",
-  "version": "0.1.0",
-  "description": "DeepSeek Harness plugin: stops agents from parking a turn on sleep, slow polling, job_output wait:true or an empty wait_agent, and tells them to end the turn so DSH can wake them when the background job finishes.",
+  "version": "0.1.1",
+  "description": "DeepSeek Harness plugin: prevents idle sleeps and empty waits, and yields on background job waits or repeated reads until DSH delivers completion.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {

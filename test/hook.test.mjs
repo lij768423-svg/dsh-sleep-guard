@@ -1,4 +1,4 @@
-// Drive the tools/pre-execute hook with a fake DSH context and check every rule end to end.
+// Drive the tools/pre-execute hook with a fake DSH context and check the pre-dispatch rules.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -33,8 +33,7 @@ function world({ agents = [], jobs = {}, goal = false, rootOf, noAgents = false,
     const result = await hook(exec, async () => ({ kind: "allow" }));
     if (result.kind !== "deny") return "allow";
     const r = result.reason;
-    return r.includes("wait_agent") ? "agent-wait" : r.includes("wait: true") ? "job-wait"
-      : r.includes("reading it again") ? "busy-poll" : r.includes("sleep") ? "sleep" : "deny?";
+    return r.includes("wait_agent") ? "agent-wait" : r.includes("sleep") ? "sleep" : "deny?";
   };
 }
 
@@ -43,7 +42,8 @@ const wait = (a = root, extra = {}) => ({ name: "wait_agent", arguments: { timeo
 const child = (status = "inactive") => agent("c1", { status, parent: "root", depth: 1 });
 
 const CASES = [
-  ["wait_agent: no subagent, a background job running", { agents: [root], jobs: { root: [["j1", "running"]] } }, wait(), "agent-wait"],
+  ["wait_agent: no subagent, a background job running", { agents: [root], jobs: { root: [["j1", "running"]] } }, wait(), "allow"],
+  ["wait_agent: input already arrived", { agents: [root] }, wait({ ...root, inbox: { nextStep: [{}] } }), "allow"],
   ["wait_agent: no subagent, no job", { agents: [root] }, wait(), "agent-wait"],
   ["wait_agent: only finished jobs", { agents: [root], jobs: { root: [["j1", "completed"]] } }, wait(), "agent-wait"],
   ["wait_agent: a subagent is running", { agents: [root, child("running")] }, wait(), "allow"],
@@ -59,7 +59,7 @@ const CASES = [
   ["wait_agent: nested call inside run_code", { agents: [root] }, wait(root, { parent: { callId: "p" } }), "allow"],
   ["wait_agent: no agents service", { agents: [root], noAgents: true }, wait(), "allow"],
   ["wait_agent: rule turned off", { agents: [root], config: { rules: { "agent-wait": false } } }, wait(), "allow"],
-  ["job_output wait:true on a running job", { agents: [root], jobs: { root: [["j1", "running"]] } }, { name: "job_output", arguments: { job_id: "j1", wait: true }, agent: root }, "job-wait"],
+  ["job_output wait:true on a running job", { agents: [root], jobs: { root: [["j1", "running"]] } }, { name: "job_output", arguments: { job_id: "j1", wait: true }, agent: root }, "allow"],
   ["job_output wait:true on a finished job", { agents: [root], jobs: { root: [["j1", "completed"]] } }, { name: "job_output", arguments: { job_id: "j1", wait: true }, agent: root }, "allow"],
   ["job_output wait:true during an active goal", { agents: [root], goal: true, jobs: { root: [["j1", "running"]] } }, { name: "job_output", arguments: { job_id: "j1", wait: true }, agent: root }, "allow"],
   ["foreground sleep 20", { agents: [root] }, { name: "bash", arguments: { command: "sleep 20; echo hi" }, agent: root }, "sleep"],
@@ -73,11 +73,11 @@ for (const [label, w, exec, want] of CASES) {
   test(label, async () => assert.equal(await world(w)(exec), want));
 }
 
-test("busy-poll: the same running job read twice within the window", async () => {
+test("pre-execute never denies a repeated job read", async () => {
   const run = world({ agents: [root], jobs: { root: [["j1", "running"]] } });
   const exec = { name: "job_output", arguments: { job_id: "j1" }, agent: root };
   assert.equal(await run(exec), "allow");
-  assert.equal(await run(exec), "busy-poll");
+  assert.equal(await run(exec), "allow");
 });
 
 test("audit log records loads, blocks and allowed wait_agent calls", () => {
