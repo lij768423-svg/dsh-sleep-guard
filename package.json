@@ -1,0 +1,55 @@
+{
+  "name": "dsh-sleep-guard",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness plugin: stops agents from parking a turn on sleep, slow polling, job_output wait:true or an empty wait_agent, and tells them to end the turn so DSH can wake them when the background job finishes.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "deepseek-harness-plugin",
+    "dsh",
+    "dsh-plugin",
+    "agent",
+    "sleep",
+    "polling",
+    "background-jobs",
+    "wait",
+    "guard"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lij768423-svg/dsh-sleep-guard.git"
+  },
+  "homepage": "https://github.com/lij768423-svg/dsh-sleep-guard#readme",
+  "bugs": "https://github.com/lij768423-svg/dsh-sleep-guard/issues",
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.2.2-rc.5": "compatible"
+      }
+    }
+  }
+}

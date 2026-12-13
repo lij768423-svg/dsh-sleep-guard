@@ -1,0 +1,6 @@
+# Bundle patch layer: DSH loads this automatically once dsh-sleep-guard is a
+# profile bundle. To tune it, add a top-level `- id: sleep-guard` row with a
+# `config:` block to the profile's cordis.patch.yml instead of copying this one.
+- insert:
+    - id: sleep-guard
+      name: dsh-sleep-guard
