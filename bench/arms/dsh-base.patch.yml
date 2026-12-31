@@ -1,0 +1,22 @@
+# The official web configuration plus these two entries: the connection to the local model, and that model as the default.
+# compare.mjs fills in the @…@ from its options. The address is its own recording proxy, which adds the real key.
+- id: agent-default-model
+  config: { provider: local, model: "@MODEL@", reasoningEffort: @EFFORT@ }
+- id: llm-pi-ai
+  config:
+    providers:
+      local:
+        displayName: Local model
+        api: openai-completions
+        baseURL: @URL@
+        streamIdleTimeoutMs: 900000
+        headers: { Authorization: Bearer unused }
+        compat: { supportsReasoningEffort: true }
+        reasoning: medium
+        models:
+          - id: "@MODEL@"
+            name: Local model
+            contextWindow: @CONTEXT@
+            maxTokens: @MAXTOKENS@
+            input: [text]
+            reasoningEfforts: { off: low, low: low, medium: medium, high: high, xhigh: xhigh, max: xhigh }

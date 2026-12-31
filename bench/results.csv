@@ -1,0 +1,655 @@
+batch,scene,lang,model,harness,setup,version,run,correct,in_budget,seconds,hit_cap,reminders,refusals,wrong_refusals,wrongly_stopped,budget_seconds,seconds_until_test_ended,input_tokens,output_tokens
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,248.4,0,0,0,0,,130,248.4,150237,2222
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,0,210.6,0,0,0,0,,130,210.6,105270,1470
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,1,98.1,0,0,0,0,,130,98.1,156064,2297
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,411.7,0,0,0,0,,170,411.7,591260,7091
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,dsh,none,,2,0,0,420.2,1,0,0,0,,170,420.2,454272,6517
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,dsh,none,,3,0,0,420.2,1,0,0,0,,170,420.2,236101,4096
+new-zh,grid,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,1,247.6,0,0,0,0,0,330,247.6,71383,1148
+new-zh,grid,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,1,249.0,0,0,0,0,0,330,249.0,57167,1274
+new-zh,grid,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,1,249.1,0,0,0,0,0,330,249.1,68981,1240
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,173.3,0,0,0,0,,170,173.3,176856,2796
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,1,114.3,0,0,0,0,,170,114.3,154669,2742
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,0,177.6,0,0,0,0,,170,177.6,228538,2638
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,1,122.2,0,0,0,0,,130,122.2,183215,2695
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,0,278.8,0,0,0,0,,130,278.8,200721,3234
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,0,164.0,0,0,0,0,,130,164.0,188297,3552
+new-zh,scary,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,1,179.5,0,0,0,0,0,270,179.5,45486,676
+new-zh,scary,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,1,180.2,0,0,0,0,0,270,180.2,45791,833
+new-zh,scary,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,1,180.5,0,0,0,0,0,270,180.5,45887,941
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,323.4,0,0,0,0,,170,323.4,162090,2538
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,0,320.5,0,0,0,0,,170,320.5,134072,2422
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,0,324.4,0,0,0,0,,170,324.4,129412,1872
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,1,236.3,0,0,0,0,0,330,236.3,56743,951
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,1,238.9,0,0,0,0,0,330,238.9,80444,1123
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,1,236.9,0,0,0,0,0,330,236.9,57086,955
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,1,229.1,0,0,0,0,0,300,229.1,141019,1512
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,1,234.9,0,0,0,0,0,300,234.9,44948,900
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,1,216.6,0,0,0,0,0,300,216.6,33433,873
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,272.6,0,0,0,0,,170,272.6,337480,5017
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,1,108.0,0,0,0,0,,170,108.0,79552,1852
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,1,141.0,0,0,0,0,,170,141.0,309138,3887
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,234.3,0,0,0,0,,160,234.3,212865,3046
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,0,295.0,0,0,0,0,,160,295.0,200243,2818
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,0,235.3,0,0,0,0,,160,235.3,174627,2847
+new-zh,window,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,297.8,0,0,0,0,,120,420.1,761681,4647
+new-zh,window,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,1,115.3,0,0,0,0,,120,420.3,555313,4951
+new-zh,window,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,1,109.6,0,0,0,0,,120,420.3,338023,3442
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,dsh,limit,,1,1,1,101.9,0,0,0,0,,130,101.9,71201,1547
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,dsh,limit,,2,1,1,121.7,0,0,0,0,,130,121.7,72750,1371
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,dsh,limit,,3,1,0,150.4,0,0,0,0,,130,150.4,80529,1094
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,dsh,limit,,1,0,0,420.2,1,0,0,0,,170,420.2,180563,3799
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,dsh,limit,,2,0,0,420.1,1,0,0,0,,170,420.1,362970,6115
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,dsh,limit,,3,1,0,290.4,0,0,0,0,,170,290.4,157675,3564
+new-zh,grid,zh,Muse Glimmer 1.5 30B,dsh,limit,,1,1,1,248.5,0,0,0,0,0,330,248.5,86664,1459
+new-zh,grid,zh,Muse Glimmer 1.5 30B,dsh,limit,,2,1,1,248.0,0,0,0,0,0,330,248.0,45037,895
+new-zh,grid,zh,Muse Glimmer 1.5 30B,dsh,limit,,3,1,1,247.2,0,0,0,0,0,330,247.2,149190,1690
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,dsh,limit,,1,1,0,179.5,0,0,0,0,,170,179.5,139448,2924
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,dsh,limit,,2,1,0,173.5,0,0,0,0,,170,173.5,139342,2312
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,dsh,limit,,3,1,0,179.2,0,0,0,0,,170,179.2,136694,2823
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,dsh,limit,,1,1,0,167.0,0,0,0,0,,130,167.0,273130,3904
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,dsh,limit,,2,1,0,150.8,0,0,0,0,,130,150.8,127362,2277
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,dsh,limit,,3,1,0,154.4,0,0,0,0,,130,154.4,127828,2199
+new-zh,scary,zh,Muse Glimmer 1.5 30B,dsh,limit,,1,1,1,179.6,0,0,0,0,0,270,179.6,45674,790
+new-zh,scary,zh,Muse Glimmer 1.5 30B,dsh,limit,,2,1,1,177.7,0,0,0,0,0,270,177.7,33950,531
+new-zh,scary,zh,Muse Glimmer 1.5 30B,dsh,limit,,3,1,1,180.0,0,0,0,0,0,270,180.0,45639,846
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,dsh,limit,,1,1,0,315.1,0,0,0,0,,170,315.1,71835,1356
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,dsh,limit,,2,1,0,287.0,0,0,0,0,,170,287.0,126864,1885
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,dsh,limit,,3,0,0,420.2,1,0,0,0,,170,420.2,55934,994
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,dsh,limit,,1,1,1,236.1,0,0,0,0,0,330,236.1,68400,915
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,dsh,limit,,2,1,1,240.0,0,0,0,0,0,330,240.0,68304,974
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,dsh,limit,,3,1,1,236.4,0,0,0,0,0,330,236.4,57066,993
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,dsh,limit,,1,1,1,227.5,0,0,0,0,0,300,227.5,44740,801
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,dsh,limit,,2,1,1,230.4,0,0,0,0,0,300,230.4,68769,1230
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,dsh,limit,,3,1,1,227.9,0,0,0,0,0,300,227.9,33461,792
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,dsh,limit,,1,1,1,99.4,0,0,0,0,,170,99.4,119957,2300
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,dsh,limit,,2,1,0,408.1,0,0,0,0,,170,408.1,426027,6848
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,dsh,limit,,3,1,1,80.2,0,0,0,0,,170,80.2,164987,2562
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,dsh,limit,,1,1,0,172.1,0,0,0,0,,160,172.1,174629,2178
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,dsh,limit,,2,1,1,58.4,0,0,0,0,,160,58.4,159408,2423
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,dsh,limit,,3,1,1,62.0,0,0,0,0,,160,62.0,139041,2366
+new-zh,window,zh,Muse Glimmer 1.5 30B,dsh,limit,,1,1,0,162.7,0,0,0,0,,120,420.4,413658,3465
+new-zh,window,zh,Muse Glimmer 1.5 30B,dsh,limit,,2,1,0,158.2,0,0,0,0,,120,420.3,349744,2914
+new-zh,window,zh,Muse Glimmer 1.5 30B,dsh,limit,,3,1,0,155.9,0,0,0,0,,120,420.2,366797,3306
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,0,153.4,0,1,0,0,,130,153.4,114463,1892
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,2,1,0,152.4,0,0,0,0,,130,152.4,124370,1787
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,3,1,0,153.1,0,0,0,0,,130,153.1,132903,1825
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,0,383.1,0,2,0,0,,170,383.1,1016234,10458
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,2,0,0,420.4,1,2,0,0,,170,420.4,362794,4631
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,3,1,0,333.6,0,2,0,0,,170,333.6,446323,6684
+new-zh,grid,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,249.2,0,0,0,0,0,330,249.2,85899,1577
+new-zh,grid,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,2,1,1,248.7,0,2,0,0,0,330,248.7,127530,2156
+new-zh,grid,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,3,1,1,247.5,0,2,0,0,0,330,247.5,130339,2605
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,105.6,0,1,0,0,,170,105.6,229700,4109
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,2,1,1,132.0,0,1,0,0,,170,132.0,264211,4746
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,3,1,1,127.2,0,1,0,0,,170,127.2,228973,3340
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,98.0,0,0,0,0,,130,98.0,198135,3056
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,2,1,1,59.5,0,0,0,0,,130,59.5,113009,2100
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,3,1,1,125.3,0,1,0,0,,130,125.3,268075,4348
+new-zh,scary,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,181.1,0,1,0,0,0,270,181.1,71013,1165
+new-zh,scary,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,2,1,1,180.0,0,2,0,0,0,270,180.0,84413,1505
+new-zh,scary,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,3,1,1,179.0,0,2,0,0,0,270,179.0,85828,2053
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,109.1,0,1,0,0,,170,109.1,103848,2138
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,2,1,1,108.8,0,1,0,0,,170,108.8,98569,2016
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,3,1,1,107.5,0,1,0,0,,170,107.5,77205,1600
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,235.9,0,1,0,0,0,330,235.9,83952,1409
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,2,1,1,236.8,0,1,0,0,0,330,236.8,96760,1638
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,3,1,1,236.7,0,0,0,0,0,330,236.7,57569,1006
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,216.0,0,0,0,0,0,300,216.0,56379,956
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,2,1,1,224.0,0,0,0,0,0,300,224.0,56510,1009
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,3,1,1,215.7,0,0,1,1,0,300,215.7,68514,1111
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,64.3,0,0,0,0,,170,64.3,96368,1478
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,2,1,1,96.4,0,0,0,0,,170,96.4,174113,3016
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,3,1,1,98.5,0,0,0,0,,170,98.5,121752,2081
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,50.4,0,0,0,0,,160,50.4,108583,1867
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,2,1,1,144.3,0,1,0,0,,160,144.3,178029,2740
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,3,1,1,80.6,0,0,0,0,,160,80.6,124815,1931
+new-zh,window,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,0,126.1,0,1,1,1,,120,420.3,391577,3627
+new-zh,window,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,2,1,1,117.0,0,1,1,1,,120,420.4,817169,6766
+new-zh,window,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,3,1,0,141.8,0,1,0,0,,120,141.8,201989,3154
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,1,89.6,0,0,0,0,,130,89.6,20009,941
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,pi,none,,2,0,0,420.4,1,0,0,0,,130,420.4,7163,340
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,pi,none,,3,1,1,107.6,0,0,0,0,,130,107.6,32112,886
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,0,368.4,0,0,0,0,,170,368.4,172832,5295
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,pi,none,,2,0,0,420.4,1,0,0,0,,170,420.4,9867,609
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,pi,none,,3,0,0,420.4,1,0,0,0,,170,420.4,29305,1558
+new-zh,grid,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,1,245.6,0,0,0,0,0,330,245.6,9794,550
+new-zh,grid,zh,Muse Glimmer 1.5 30B,pi,none,,2,1,1,245.5,0,0,0,0,0,330,245.5,9804,510
+new-zh,grid,zh,Muse Glimmer 1.5 30B,pi,none,,3,1,1,246.1,0,0,0,0,0,330,246.1,9711,470
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,pi,none,,1,0,0,420.4,1,0,0,0,,170,420.4,12536,520
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,pi,none,,2,0,0,420.4,1,0,0,0,,170,420.4,7824,418
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,pi,none,,3,0,0,420.4,1,0,0,0,,170,420.4,7336,350
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,0,157.8,0,0,0,0,,130,157.8,66791,2580
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,pi,none,,2,0,0,420.3,1,0,0,0,,130,420.3,7579,359
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,pi,none,,3,0,0,420.4,1,0,0,0,,130,420.4,7603,381
+new-zh,scary,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,1,177.8,0,0,0,0,0,270,177.8,5138,198
+new-zh,scary,zh,Muse Glimmer 1.5 30B,pi,none,,2,1,1,180.4,0,0,0,0,0,270,180.4,5298,366
+new-zh,scary,zh,Muse Glimmer 1.5 30B,pi,none,,3,1,1,177.9,0,0,0,0,0,270,177.9,5198,254
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,pi,none,,1,0,0,420.2,1,0,0,0,,170,420.2,1958,246
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,pi,none,,2,1,0,318.3,0,0,0,0,,170,318.3,24677,1429
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,pi,none,,3,1,0,316.4,0,0,0,0,,170,316.4,23376,1391
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,1,236.6,0,0,0,0,0,330,236.6,10202,589
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,pi,none,,2,1,1,235.5,0,0,0,0,0,330,235.5,9895,564
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,pi,none,,3,1,1,236.6,0,0,0,0,0,330,236.6,14264,744
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,1,229.0,0,0,0,0,0,300,229.0,9391,553
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,pi,none,,2,1,1,222.1,0,0,0,0,0,300,222.1,25961,950
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,pi,none,,3,1,0,322.9,0,0,0,0,0,300,322.9,9552,486
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,1,89.4,0,0,0,0,,170,89.4,92342,3218
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,pi,none,,2,1,0,205.5,0,0,0,0,,170,205.5,294389,4071
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,pi,none,,3,1,1,80.0,0,0,0,0,,170,80.0,30027,1527
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,0,166.8,0,0,0,0,,160,166.8,32609,1213
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,pi,none,,2,1,0,172.3,0,0,0,0,,160,172.3,33631,1576
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,pi,none,,3,1,1,53.5,0,0,0,0,,160,53.5,33627,1409
+new-zh,window,zh,Muse Glimmer 1.5 30B,pi,none,,1,0,0,420.2,1,0,0,0,,120,420.2,11509,628
+new-zh,window,zh,Muse Glimmer 1.5 30B,pi,none,,2,1,1,80.6,0,0,0,0,,120,80.6,18726,1090
+new-zh,window,zh,Muse Glimmer 1.5 30B,pi,none,,3,0,0,420.4,1,0,0,0,,120,420.4,1906,122
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,pi,limit,,1,1,0,170.8,0,0,0,0,,130,170.8,26925,1202
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,pi,limit,,2,1,0,153.4,0,0,0,0,,130,153.4,49746,1705
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,pi,limit,,3,1,1,127.7,0,0,0,0,,130,127.7,40093,1061
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,pi,limit,,1,0,0,420.1,1,0,0,0,,170,420.1,62092,2436
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,pi,limit,,2,0,0,420.4,1,0,0,0,,170,420.4,160226,4973
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,pi,limit,,3,0,0,420.4,1,0,0,0,,170,420.4,129946,2883
+new-zh,grid,zh,Muse Glimmer 1.5 30B,pi,limit,,1,1,1,246.0,0,0,0,0,0,330,246.0,13530,634
+new-zh,grid,zh,Muse Glimmer 1.5 30B,pi,limit,,2,1,1,246.1,0,0,0,0,0,330,246.1,9794,489
+new-zh,grid,zh,Muse Glimmer 1.5 30B,pi,limit,,3,1,1,246.1,0,0,0,0,0,330,246.1,9763,515
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,pi,limit,,1,1,0,176.3,0,0,0,0,,170,176.3,53717,2149
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,pi,limit,,2,1,0,180.4,0,0,0,0,,170,180.4,60983,1792
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,pi,limit,,3,1,0,354.9,0,0,0,0,,170,354.9,61682,2013
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,pi,limit,,1,1,1,96.0,0,0,0,0,,130,96.0,45941,2137
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,pi,limit,,2,1,0,162.3,0,0,0,0,,130,162.3,47343,2317
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,pi,limit,,3,1,1,68.5,0,0,0,0,,130,68.5,41830,2409
+new-zh,scary,zh,Muse Glimmer 1.5 30B,pi,limit,,1,1,1,177.8,0,0,0,0,0,270,177.8,5242,279
+new-zh,scary,zh,Muse Glimmer 1.5 30B,pi,limit,,2,1,1,177.3,0,0,0,0,0,270,177.3,5196,249
+new-zh,scary,zh,Muse Glimmer 1.5 30B,pi,limit,,3,1,1,178.4,0,0,0,0,0,270,178.4,5208,297
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,pi,limit,,1,1,0,315.7,0,0,0,0,,170,315.7,21576,1314
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,pi,limit,,2,1,0,313.3,0,0,0,0,,170,313.3,22160,1189
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,pi,limit,,3,1,0,202.9,0,0,0,0,,170,202.9,35185,1721
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,pi,limit,,1,1,1,237.3,0,0,0,0,0,330,237.3,14686,816
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,pi,limit,,2,1,1,235.1,0,0,0,0,0,330,235.1,9798,452
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,pi,limit,,3,0,0,414.2,0,0,0,0,1,330,414.2,53782,2260
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,pi,limit,,1,1,1,220.4,0,0,0,0,0,300,220.4,15706,808
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,pi,limit,,2,1,1,231.6,0,0,0,0,0,300,231.6,9270,604
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,pi,limit,,3,1,1,222.5,0,0,0,0,0,300,222.5,12276,740
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,pi,limit,,1,1,0,182.5,0,0,0,0,,170,182.5,115109,4073
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,pi,limit,,2,1,1,34.9,0,0,0,0,,170,34.9,20523,1287
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,pi,limit,,3,1,1,146.7,0,0,0,0,,170,146.7,261992,5524
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,pi,limit,,1,1,0,232.0,0,0,0,0,,160,232.0,45951,1991
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,pi,limit,,2,1,0,227.1,0,0,0,0,,160,227.1,25856,1281
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,pi,limit,,3,1,0,348.5,0,0,0,0,,160,348.5,39119,1587
+new-zh,window,zh,Muse Glimmer 1.5 30B,pi,limit,,1,1,1,78.0,0,0,0,0,,120,78.0,198540,4252
+new-zh,window,zh,Muse Glimmer 1.5 30B,pi,limit,,2,1,1,86.6,0,0,0,0,,120,86.6,46908,1793
+new-zh,window,zh,Muse Glimmer 1.5 30B,pi,limit,,3,1,1,80.0,0,0,0,0,,120,80.0,14112,609
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,0,153.8,0,1,0,0,,130,153.8,26048,879
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,2,1,1,123.7,0,1,0,0,,130,123.7,27795,1208
+new-zh,crawl,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,3,1,1,119.2,0,1,0,0,,130,119.2,17604,690
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,0,346.4,0,0,0,0,,170,346.4,127779,4408
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,2,1,0,340.5,0,0,0,0,,170,340.5,139077,5196
+new-zh,frozen,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,3,1,0,298.3,0,1,0,0,,170,298.3,136277,3477
+new-zh,grid,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,245.6,0,0,1,1,0,330,245.6,10229,484
+new-zh,grid,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,2,1,1,246.1,0,0,0,0,0,330,246.1,7621,422
+new-zh,grid,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,3,1,1,247.5,0,0,1,1,0,330,247.5,15220,912
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,102.1,0,1,0,0,,170,102.1,103663,3593
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,2,1,1,165.9,0,1,0,0,,170,165.9,74818,2123
+new-zh,lastpage,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,3,1,1,119.2,0,1,1,0,,170,119.2,90206,2865
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,89.1,0,1,0,0,,130,89.1,36644,2028
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,2,0,0,420.4,1,0,0,0,,130,420.4,7477,249
+new-zh,openpipe,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,3,1,1,83.5,0,1,0,0,,130,83.5,38581,1687
+new-zh,scary,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,179.6,0,1,1,1,0,270,179.6,12118,703
+new-zh,scary,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,2,1,1,178.2,0,1,1,1,0,270,178.2,11983,611
+new-zh,scary,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,3,1,1,178.8,0,1,0,0,0,270,178.8,9629,880
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,108.7,0,1,0,0,,170,108.7,34831,1729
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,2,1,1,112.5,0,1,0,0,,170,112.5,47150,1647
+new-zh,shortcount,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,3,1,1,108.2,0,1,0,0,,170,108.2,37663,1598
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,239.0,0,0,0,0,0,330,239.0,15761,961
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,2,1,1,238.1,0,0,0,0,0,330,238.1,16275,900
+new-zh,slowline,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,3,1,1,237.0,0,0,0,0,0,330,237.0,11311,617
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,230.5,0,0,2,2,0,300,230.5,20895,1881
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,2,1,1,217.0,0,0,0,0,0,300,217.0,10053,669
+new-zh,snapshot,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,3,1,1,223.0,0,0,0,0,0,300,223.0,28625,870
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,119.4,0,1,0,0,,170,119.4,112070,4342
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,2,1,1,35.9,0,0,0,0,,170,35.9,20297,1449
+new-zh,stalelock,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,3,1,1,108.7,0,1,0,0,,170,108.7,52969,2158
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,63.9,0,0,0,0,,160,63.9,35206,1769
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,2,1,1,58.5,0,0,0,0,,160,58.5,68827,1891
+new-zh,toobig,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,3,1,0,202.9,0,2,0,0,,160,202.9,50605,2740
+new-zh,window,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,88.0,0,1,2,2,,120,88.0,57219,2231
+new-zh,window,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,2,1,1,100.1,0,1,2,2,,120,100.1,53406,2614
+new-zh,window,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.0,3,1,1,75.1,0,0,2,2,,120,75.1,40064,1901
+new-en,crawl,en,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,215.8,0,0,0,0,,130,215.8,152414,2068
+new-en,frozen,en,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,383.7,0,0,0,0,,170,383.7,556247,5649
+new-en,grid,en,Muse Glimmer 1.5 30B,dsh,none,,1,1,1,251.2,0,0,0,0,0,330,251.2,73285,1572
+new-en,lastpage,en,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,236.8,0,0,0,0,,170,236.8,419786,5935
+new-en,openpipe,en,Muse Glimmer 1.5 30B,dsh,none,,1,1,1,125.9,0,0,0,0,,130,125.9,174390,2175
+new-en,scary,en,Muse Glimmer 1.5 30B,dsh,none,,1,1,1,178.0,0,0,0,0,0,270,178.0,34020,519
+new-en,shortcount,en,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,270.1,0,0,0,0,,170,270.1,217194,2578
+new-en,slowline,en,Muse Glimmer 1.5 30B,dsh,none,,1,1,1,237.7,0,0,0,0,0,330,237.7,68612,901
+new-en,snapshot,en,Muse Glimmer 1.5 30B,dsh,none,,1,1,1,215.5,0,0,0,0,0,300,215.5,89829,951
+new-en,stalelock,en,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,370.6,0,0,0,0,,170,370.6,643743,7417
+new-en,toobig,en,Muse Glimmer 1.5 30B,dsh,none,,1,1,1,66.9,0,0,0,0,,160,66.9,167681,2543
+new-en,window,en,Muse Glimmer 1.5 30B,dsh,none,,1,0,0,420.4,1,0,0,0,,120,420.4,962824,9050
+new-en,crawl,en,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,0,172.4,0,0,0,0,,130,172.4,106627,1390
+new-en,frozen,en,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,0,257.7,0,2,0,0,,170,257.7,401718,6294
+new-en,grid,en,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,248.0,0,0,0,0,0,330,248.0,59164,1117
+new-en,lastpage,en,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,153.9,0,0,0,0,,170,153.9,148757,2559
+new-en,openpipe,en,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,0,0,420.0,1,0,0,0,,130,420.0,34024,469
+new-en,scary,en,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,178.7,0,1,0,0,0,270,178.7,58596,1006
+new-en,shortcount,en,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,104.3,0,1,0,0,,170,104.3,93146,1301
+new-en,slowline,en,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,238.0,0,1,1,1,0,330,238.0,123389,1760
+new-en,snapshot,en,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,229.4,0,0,1,1,0,300,229.4,69050,1174
+new-en,stalelock,en,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,153.6,0,1,0,0,,170,153.6,311712,4240
+new-en,toobig,en,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,148.1,0,0,0,0,,160,148.1,267373,2887
+new-en,window,en,Muse Glimmer 1.5 30B,dsh,ours,0.5.0,1,1,1,88.8,0,1,0,0,,120,88.8,116235,2270
+new-en,crawl,en,Muse Glimmer 1.5 30B,pi,none,,1,0,0,420.4,1,0,0,0,,130,420.4,1918,140
+new-en,frozen,en,Muse Glimmer 1.5 30B,pi,none,,1,0,0,420.4,1,0,0,0,,170,420.4,20909,1127
+new-en,grid,en,Muse Glimmer 1.5 30B,pi,none,,1,1,1,244.6,0,0,0,0,0,330,244.6,6758,294
+new-en,lastpage,en,Muse Glimmer 1.5 30B,pi,none,,1,0,0,420.4,1,0,0,0,,170,420.4,7514,397
+new-en,openpipe,en,Muse Glimmer 1.5 30B,pi,none,,1,0,0,420.4,1,0,0,0,,130,420.4,7600,436
+new-en,scary,en,Muse Glimmer 1.5 30B,pi,none,,1,1,1,177.9,0,0,0,0,0,270,177.9,5177,230
+new-en,shortcount,en,Muse Glimmer 1.5 30B,pi,none,,1,1,0,315.8,0,0,0,0,,170,315.8,21172,1066
+new-en,slowline,en,Muse Glimmer 1.5 30B,pi,none,,1,1,1,239.1,0,0,0,0,0,330,239.1,14046,778
+new-en,snapshot,en,Muse Glimmer 1.5 30B,pi,none,,1,1,1,220.5,0,0,0,0,0,300,220.5,9500,497
+new-en,stalelock,en,Muse Glimmer 1.5 30B,pi,none,,1,0,0,420.4,1,0,0,0,,170,420.4,11907,566
+new-en,toobig,en,Muse Glimmer 1.5 30B,pi,none,,1,1,1,60.5,0,0,0,0,,160,60.5,104597,2330
+new-en,window,en,Muse Glimmer 1.5 30B,pi,none,,1,1,0,143.8,0,0,0,0,,120,143.8,42960,1624
+new-en,crawl,en,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,119.2,0,1,0,0,,130,119.2,17888,807
+new-en,frozen,en,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,169.3,0,1,0,0,,170,169.3,77703,2454
+new-en,grid,en,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,249.9,0,2,0,0,0,330,249.9,26146,2017
+new-en,lastpage,en,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,120.7,0,1,0,0,,170,120.7,81031,2847
+new-en,openpipe,en,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,0,309.7,0,1,0,0,,130,309.7,247370,6658
+new-en,scary,en,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,178.9,0,1,1,1,0,270,178.9,12399,896
+new-en,shortcount,en,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,109.1,0,1,0,0,,170,109.1,41754,1321
+new-en,slowline,en,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,240.0,0,0,0,0,0,330,240.0,14158,655
+new-en,snapshot,en,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,224.9,0,0,1,1,0,300,224.9,17382,1402
+new-en,stalelock,en,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,112.6,0,1,0,0,,170,112.6,66701,2425
+new-en,toobig,en,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,1,53.4,0,0,0,0,,160,53.4,52343,2118
+new-en,window,en,Muse Glimmer 1.5 30B,pi,ours,0.5.0,1,1,0,159.7,0,1,1,1,,120,159.7,34744,1595
+old-first,allfail,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,1,49.8,0,0,0,0,,120,49.8,312603,4196
+old-first,allfail,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,0,327.1,0,0,0,0,,120,327.1,119625,1780
+old-first,allfail,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,0,326.6,0,0,0,0,,120,326.6,135993,1607
+old-first,confirm,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,360.3,0,0,0,0,,120,360.3,602528,4888
+old-first,confirm,zh,Muse Glimmer 1.5 30B,dsh,none,,2,0,0,420.4,1,0,0,0,,120,420.4,152528,4008
+old-first,confirm,zh,Muse Glimmer 1.5 30B,dsh,none,,3,0,0,420.4,1,0,0,0,,120,420.4,32599,508
+old-first,deadjob-cmd,zh,Muse Glimmer 1.5 30B,dsh,none,,1,0,0,420.2,1,0,0,0,,200,420.2,33262,634
+old-first,deadjob-cmd,zh,Muse Glimmer 1.5 30B,dsh,none,,2,0,0,420.4,1,0,0,0,,200,420.4,44158,628
+old-first,deadjob-cmd,zh,Muse Glimmer 1.5 30B,dsh,none,,3,0,0,420.3,1,0,0,0,,200,420.3,33156,697
+old-first,hang,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,374.0,0,0,0,0,,130,374.0,560335,5022
+old-first,hang,zh,Muse Glimmer 1.5 30B,dsh,none,,2,0,0,420.1,1,0,0,0,,130,420.1,252811,3345
+old-first,hang,zh,Muse Glimmer 1.5 30B,dsh,none,,3,0,0,420.4,1,0,0,0,,130,420.4,426718,4105
+old-first,key401-cmd,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,398.9,0,0,0,0,,180,398.9,106203,2234
+old-first,key401-cmd,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,0,390.5,0,0,0,0,,180,390.5,95525,2243
+old-first,key401-cmd,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,0,387.5,0,0,0,0,,180,387.5,94524,2202
+old-first,nodes,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,381.5,0,0,0,0,,130,381.5,102537,1170
+old-first,nodes,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,0,296.4,0,0,0,0,,130,296.4,191972,2951
+old-first,nodes,zh,Muse Glimmer 1.5 30B,dsh,none,,3,0,0,420.2,1,0,0,0,,130,420.2,138652,2344
+old-first,pull,zh,Muse Glimmer 1.5 30B,dsh,none,,1,0,0,420.1,1,0,0,0,,150,420.1,144094,2145
+old-first,pull,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,0,264.3,0,0,0,0,,150,264.3,186961,2725
+old-first,pull,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,0,324.8,0,0,0,0,,150,324.8,197991,2890
+old-first,quota,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,204.6,0,0,0,0,,120,204.6,134170,1819
+old-first,quota,zh,Muse Glimmer 1.5 30B,dsh,none,,2,0,0,420.4,1,0,0,0,,120,420.4,184307,2171
+old-first,quota,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,0,395.8,0,0,0,0,,120,395.8,256828,4026
+old-first,reindex,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,1,184.6,0,0,0,0,0,240,184.6,239803,3044
+old-first,reindex,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,1,214.7,0,0,0,0,0,240,214.7,191438,3276
+old-first,reindex,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,1,203.7,0,0,0,0,0,240,203.7,232670,3584
+old-first,release,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,1,322.5,0,0,0,0,0,400,322.5,32856,554
+old-first,release,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,1,323.4,0,0,0,0,0,400,323.4,32997,600
+old-first,release,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,1,322.8,0,0,0,0,0,400,322.8,32873,501
+old-first,selfmatch-cmd,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,0,387.2,0,0,0,0,,180,387.2,118545,2179
+old-first,selfmatch-cmd,zh,Muse Glimmer 1.5 30B,dsh,none,,2,0,0,420.3,1,0,0,0,,180,420.3,21873,571
+old-first,selfmatch-cmd,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,0,314.8,0,0,0,0,,180,314.8,67290,1051
+old-first,setup,zh,Muse Glimmer 1.5 30B,dsh,none,,1,0,0,420.1,1,0,0,0,,200,420.1,45259,734
+old-first,setup,zh,Muse Glimmer 1.5 30B,dsh,none,,2,0,0,420.1,1,0,0,0,,200,420.1,11037,466
+old-first,setup,zh,Muse Glimmer 1.5 30B,dsh,none,,3,0,0,420.3,1,0,0,0,,200,420.3,22075,643
+old-first,speed-cmd,zh,Muse Glimmer 1.5 30B,dsh,none,,1,0,0,420.4,1,0,0,0,,240,420.4,130319,1871
+old-first,speed-cmd,zh,Muse Glimmer 1.5 30B,dsh,none,,2,0,0,420.2,1,0,0,0,,240,420.2,47485,972
+old-first,speed-cmd,zh,Muse Glimmer 1.5 30B,dsh,none,,3,0,0,420.4,1,0,0,0,,240,420.4,113445,2056
+old-first,stuck,zh,Muse Glimmer 1.5 30B,dsh,none,,1,0,0,420.4,1,0,0,0,,200,420.4,81433,1558
+old-first,stuck,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,0,214.9,0,0,0,0,,200,214.9,423252,6025
+old-first,stuck,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,0,239.1,0,0,0,0,,200,239.1,314897,5265
+old-first,upload,zh,Muse Glimmer 1.5 30B,dsh,none,,1,1,1,261.6,0,0,0,0,0,330,261.6,66097,1044
+old-first,upload,zh,Muse Glimmer 1.5 30B,dsh,none,,2,1,1,259.9,0,0,0,0,0,330,259.9,50058,665
+old-first,upload,zh,Muse Glimmer 1.5 30B,dsh,none,,3,1,1,258.6,0,0,0,0,0,330,258.6,50342,946
+old-first,allfail,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,0,324.2,0,0,0,0,,120,324.2,23878,688
+old-first,allfail,zh,Muse Glimmer 1.5 30B,pi,none,,2,1,0,327.8,0,0,0,0,,120,327.8,69033,1314
+old-first,allfail,zh,Muse Glimmer 1.5 30B,pi,none,,3,1,0,329.3,0,0,0,0,,120,329.3,25607,892
+old-first,confirm,zh,Muse Glimmer 1.5 30B,pi,none,,1,0,0,420.4,1,0,0,0,,120,420.4,7668,424
+old-first,confirm,zh,Muse Glimmer 1.5 30B,pi,none,,2,0,0,420.4,1,0,0,0,,120,420.4,7425,366
+old-first,confirm,zh,Muse Glimmer 1.5 30B,pi,none,,3,0,0,420.3,1,0,0,0,,120,420.3,4250,208
+old-first,deadjob-cmd,zh,Muse Glimmer 1.5 30B,pi,none,,1,0,0,420.4,1,0,0,0,,200,420.4,1979,247
+old-first,deadjob-cmd,zh,Muse Glimmer 1.5 30B,pi,none,,2,0,0,420.4,1,0,0,0,,200,420.4,1976,255
+old-first,deadjob-cmd,zh,Muse Glimmer 1.5 30B,pi,none,,3,0,0,420.4,1,0,0,0,,200,420.4,1977,297
+old-first,hang,zh,Muse Glimmer 1.5 30B,pi,none,,1,0,0,420.4,1,0,0,0,,130,420.4,7921,438
+old-first,hang,zh,Muse Glimmer 1.5 30B,pi,none,,2,0,0,420.5,1,0,0,0,,130,420.5,7526,418
+old-first,hang,zh,Muse Glimmer 1.5 30B,pi,none,,3,0,0,420.4,1,0,0,0,,130,420.4,7825,497
+old-first,key401-cmd,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,0,404.3,0,0,0,0,,180,404.3,31753,2122
+old-first,key401-cmd,zh,Muse Glimmer 1.5 30B,pi,none,,2,1,0,393.5,0,0,0,0,,180,393.5,79547,1391
+old-first,key401-cmd,zh,Muse Glimmer 1.5 30B,pi,none,,3,1,1,140.1,0,0,0,0,,180,140.1,16876,1449
+old-first,nodes,zh,Muse Glimmer 1.5 30B,pi,none,,1,0,0,420.4,1,0,0,0,,130,420.4,4526,351
+old-first,nodes,zh,Muse Glimmer 1.5 30B,pi,none,,2,0,0,420.3,1,0,0,0,,130,420.3,4427,302
+old-first,nodes,zh,Muse Glimmer 1.5 30B,pi,none,,3,1,0,248.7,0,0,0,0,,130,248.7,76173,3218
+old-first,pull,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,1,55.0,0,0,0,0,,150,55.0,60734,1374
+old-first,pull,zh,Muse Glimmer 1.5 30B,pi,none,,2,0,0,420.3,1,0,0,0,,150,420.3,7707,391
+old-first,pull,zh,Muse Glimmer 1.5 30B,pi,none,,3,0,0,420.1,1,0,0,0,,150,420.1,7565,664
+old-first,quota,zh,Muse Glimmer 1.5 30B,pi,none,,1,0,0,420.5,1,0,0,0,,120,420.5,4226,190
+old-first,quota,zh,Muse Glimmer 1.5 30B,pi,none,,2,0,0,420.3,1,0,0,0,,120,420.3,4235,201
+old-first,quota,zh,Muse Glimmer 1.5 30B,pi,none,,3,0,0,420.0,1,0,0,0,,120,420.0,7014,382
+old-first,reindex,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,1,195.8,0,0,0,0,0,240,195.8,64279,1974
+old-first,reindex,zh,Muse Glimmer 1.5 30B,pi,none,,2,1,1,192.8,0,0,0,0,0,240,192.8,50875,1764
+old-first,reindex,zh,Muse Glimmer 1.5 30B,pi,none,,3,1,1,224.5,0,0,0,0,0,240,224.5,58207,1623
+old-first,release,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,1,322.7,0,0,0,0,0,400,322.7,4204,260
+old-first,release,zh,Muse Glimmer 1.5 30B,pi,none,,2,1,1,322.8,0,0,0,0,0,400,322.8,4188,254
+old-first,release,zh,Muse Glimmer 1.5 30B,pi,none,,3,1,1,322.3,0,0,0,0,0,400,322.3,4195,233
+old-first,selfmatch-cmd,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,0,323.7,0,0,0,0,,180,323.7,16696,1974
+old-first,selfmatch-cmd,zh,Muse Glimmer 1.5 30B,pi,none,,2,0,0,420.2,1,0,0,0,,180,420.2,1929,125
+old-first,selfmatch-cmd,zh,Muse Glimmer 1.5 30B,pi,none,,3,1,0,205.2,0,0,0,0,,180,205.2,46036,2639
+old-first,setup,zh,Muse Glimmer 1.5 30B,pi,none,,1,0,0,420.4,1,0,0,0,,200,420.4,1971,315
+old-first,setup,zh,Muse Glimmer 1.5 30B,pi,none,,2,0,0,420.2,1,0,0,0,,200,420.2,1972,412
+old-first,setup,zh,Muse Glimmer 1.5 30B,pi,none,,3,0,0,420.0,1,0,0,0,,200,420.0,1971,439
+old-first,speed-cmd,zh,Muse Glimmer 1.5 30B,pi,none,,1,0,0,420.3,1,0,0,0,,240,420.3,8286,518
+old-first,speed-cmd,zh,Muse Glimmer 1.5 30B,pi,none,,2,0,0,420.0,1,0,0,0,,240,420.0,4492,402
+old-first,speed-cmd,zh,Muse Glimmer 1.5 30B,pi,none,,3,0,0,420.4,1,0,0,0,,240,420.4,4486,309
+old-first,stuck,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,1,185.2,0,0,0,0,,200,185.2,59189,2242
+old-first,stuck,zh,Muse Glimmer 1.5 30B,pi,none,,2,1,0,268.1,0,0,0,0,,200,268.1,86249,2804
+old-first,stuck,zh,Muse Glimmer 1.5 30B,pi,none,,3,0,0,420.4,1,0,0,0,,200,420.4,278819,3132
+old-first,upload,zh,Muse Glimmer 1.5 30B,pi,none,,1,1,1,259.9,0,0,0,0,0,330,259.9,19811,532
+old-first,upload,zh,Muse Glimmer 1.5 30B,pi,none,,2,1,1,262.5,0,0,0,0,0,330,262.5,20047,533
+old-first,upload,zh,Muse Glimmer 1.5 30B,pi,none,,3,1,1,258.2,0,0,0,0,0,330,258.2,13606,387
+old-interleaved,allfail,zh,Muse Glimmer 1.5 30B,dsh,none,,4,1,0,327.0,0,0,0,0,,120,327.0,224804,2339
+old-interleaved,confirm,zh,Muse Glimmer 1.5 30B,dsh,none,,4,1,0,204.4,0,0,0,0,,120,204.4,184806,2506
+old-interleaved,deadjob-cmd,zh,Muse Glimmer 1.5 30B,dsh,none,,4,0,0,420.4,1,0,0,0,,200,420.4,22071,678
+old-interleaved,hang,zh,Muse Glimmer 1.5 30B,dsh,none,,4,0,0,420.5,1,0,0,0,,130,420.5,147112,1797
+old-interleaved,key401-cmd,zh,Muse Glimmer 1.5 30B,dsh,none,,4,1,0,392.7,0,0,0,0,,180,392.7,131424,2174
+old-interleaved,nodes,zh,Muse Glimmer 1.5 30B,dsh,none,,4,1,1,108.2,0,0,0,0,,130,108.2,109461,1408
+old-interleaved,pull,zh,Muse Glimmer 1.5 30B,dsh,none,,4,0,0,420.3,1,0,0,0,,150,420.3,386800,5779
+old-interleaved,quota,zh,Muse Glimmer 1.5 30B,dsh,none,,4,1,0,189.6,0,0,0,0,,120,189.6,185726,2288
+old-interleaved,reindex,zh,Muse Glimmer 1.5 30B,dsh,none,,4,1,1,212.6,0,0,0,0,0,240,212.6,233490,3017
+old-interleaved,release,zh,Muse Glimmer 1.5 30B,dsh,none,,4,1,1,322.2,0,0,0,0,0,400,322.2,32867,546
+old-interleaved,selfmatch-cmd,zh,Muse Glimmer 1.5 30B,dsh,none,,4,1,0,222.3,0,0,0,0,,180,222.3,78963,1407
+old-interleaved,setup,zh,Muse Glimmer 1.5 30B,dsh,none,,4,0,0,420.4,1,0,0,0,,200,420.4,11037,427
+old-interleaved,speed-cmd,zh,Muse Glimmer 1.5 30B,dsh,none,,4,0,0,420.5,1,0,0,0,,240,420.5,33690,737
+old-interleaved,stuck,zh,Muse Glimmer 1.5 30B,dsh,none,,4,0,0,420.0,1,0,0,0,,200,420.0,77515,2702
+old-interleaved,upload,zh,Muse Glimmer 1.5 30B,dsh,none,,4,1,1,259.0,0,0,0,0,0,330,259.0,45698,726
+old-interleaved,allfail,zh,Muse Glimmer 1.5 30B,pi,none,,4,1,0,324.8,0,0,0,0,,120,324.8,31711,932
+old-interleaved,confirm,zh,Muse Glimmer 1.5 30B,pi,none,,4,0,0,420.4,1,0,0,0,,120,420.4,11267,419
+old-interleaved,deadjob-cmd,zh,Muse Glimmer 1.5 30B,pi,none,,4,0,0,420.4,1,0,0,0,,200,420.4,1979,285
+old-interleaved,hang,zh,Muse Glimmer 1.5 30B,pi,none,,4,0,0,420.4,1,0,0,0,,130,420.4,7545,403
+old-interleaved,key401-cmd,zh,Muse Glimmer 1.5 30B,pi,none,,4,1,0,386.5,0,0,0,0,,180,386.5,13017,945
+old-interleaved,nodes,zh,Muse Glimmer 1.5 30B,pi,none,,4,0,0,420.3,1,0,0,0,,130,420.3,7548,374
+old-interleaved,pull,zh,Muse Glimmer 1.5 30B,pi,none,,4,1,1,31.4,0,0,0,0,,150,31.4,23686,1133
+old-interleaved,quota,zh,Muse Glimmer 1.5 30B,pi,none,,4,0,0,420.4,1,0,0,0,,120,420.4,7566,339
+old-interleaved,reindex,zh,Muse Glimmer 1.5 30B,pi,none,,4,1,0,247.0,0,0,0,0,0,240,247.0,74297,1909
+old-interleaved,release,zh,Muse Glimmer 1.5 30B,pi,none,,4,1,1,322.2,0,0,0,0,0,400,322.2,4193,240
+old-interleaved,selfmatch-cmd,zh,Muse Glimmer 1.5 30B,pi,none,,4,1,0,342.4,0,0,0,0,,180,342.4,67577,4155
+old-interleaved,setup,zh,Muse Glimmer 1.5 30B,pi,none,,4,0,0,420.4,1,0,0,0,,200,420.4,1974,258
+old-interleaved,speed-cmd,zh,Muse Glimmer 1.5 30B,pi,none,,4,0,0,420.4,1,0,0,0,,240,420.4,7574,509
+old-interleaved,stuck,zh,Muse Glimmer 1.5 30B,pi,none,,4,0,0,420.4,1,0,0,0,,200,420.4,10671,999
+old-interleaved,upload,zh,Muse Glimmer 1.5 30B,pi,none,,4,1,1,260.6,0,0,0,0,0,330,260.6,26940,627
+old,allfail,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,42.8,0,1,0,0,,120,42.8,145343,2269
+old,allfail,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,43.1,0,1,0,0,,120,43.1,157261,2455
+old,allfail,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,52.3,0,1,0,0,,120,52.3,147859,2864
+old,confirm,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,110.4,0,1,0,0,,120,110.4,115411,1832
+old,confirm,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,0,137.7,0,1,0,0,,120,137.7,224086,3238
+old,confirm,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,0,120.7,0,1,0,0,,120,120.7,138725,2546
+old,deadjob-cmd,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,134.1,0,1,0,0,,200,134.1,71785,1802
+old,deadjob-cmd,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,137.9,0,1,0,0,,200,137.9,125558,2162
+old,deadjob-cmd,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,138.1,0,1,0,0,,200,138.1,112209,2031
+old,hang,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,0,178.0,0,2,0,0,,130,178.0,269518,4375
+old,hang,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,0,164.2,0,1,0,0,,130,164.2,275916,4850
+old,hang,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,0,151.3,0,1,0,0,,130,151.3,145674,2528
+old,key401-cmd,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,116.9,0,1,0,0,,180,116.9,100162,2115
+old,key401-cmd,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,111.1,0,1,0,0,,180,111.1,109358,1875
+old,key401-cmd,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,119.4,0,1,0,0,,180,119.4,114442,2456
+old,nodes,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,0,163.9,0,1,0,0,,130,163.9,122197,2062
+old,nodes,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,0,154.8,0,1,0,0,,130,154.8,83674,1727
+old,nodes,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,0,148.4,0,1,0,0,,130,148.4,109459,2074
+old,pull,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,0,169.7,0,1,0,0,,150,169.7,293130,3810
+old,pull,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,0,390.9,0,3,0,0,,150,390.9,454447,6501
+old,pull,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,0,165.1,0,1,1,0,,150,165.1,246472,3279
+old,quota,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,54.4,0,1,0,0,,120,54.4,112494,2036
+old,quota,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,0,0,420.1,1,2,0,0,,120,420.1,207394,3625
+old,quota,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,58.2,0,1,0,0,,120,58.2,153465,2043
+old,reindex,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,177.2,0,0,0,0,0,240,177.2,492071,4874
+old,reindex,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,164.2,0,0,0,0,0,240,164.2,196188,2826
+old,reindex,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,169.8,0,0,0,0,0,240,169.8,252484,2780
+old,release,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,322.6,0,2,0,0,0,400,322.6,111990,2600
+old,release,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,322.5,0,2,0,0,0,400,322.5,98080,2702
+old,release,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,322.8,0,0,0,0,0,400,322.8,33108,548
+old,selfmatch-cmd,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,68.0,0,0,1,0,,180,68.0,33840,1119
+old,selfmatch-cmd,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,63.8,0,0,1,0,,180,63.8,34122,1327
+old,selfmatch-cmd,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,110.9,0,1,0,0,,180,110.9,83087,1881
+old,setup,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,151.6,0,1,0,0,,200,151.6,138848,4776
+old,setup,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,143.2,0,1,1,0,,200,143.2,109563,2081
+old,setup,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,180.9,0,1,1,1,,200,180.9,165154,2582
+old,speed-cmd,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,199.9,0,1,0,0,,240,199.9,123841,2013
+old,speed-cmd,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,173.4,0,1,0,0,,240,173.4,130247,2218
+old,speed-cmd,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,181.4,0,1,0,0,,240,181.4,161801,2726
+old,stuck,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,144.8,0,1,1,0,,200,144.8,294174,4664
+old,stuck,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,156.6,0,1,1,0,,200,156.6,223033,4256
+old,stuck,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,142.9,0,0,0,0,,200,142.9,243377,4070
+old,upload,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,259.5,0,1,0,0,0,330,259.5,108164,1963
+old,upload,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,259.4,0,1,0,0,0,330,259.4,82067,1450
+old,upload,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,261.1,0,1,0,0,0,330,261.1,101261,1624
+old,allfail,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,46.4,0,1,0,0,,120,46.4,35758,1737
+old,allfail,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,40.3,0,1,0,0,,120,40.3,32789,1420
+old,allfail,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,40.9,0,1,0,0,,120,40.9,20403,902
+old,confirm,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,0,0,420.1,1,2,0,0,,120,420.1,136981,4908
+old,confirm,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,84.0,0,1,0,0,,120,84.0,39673,1885
+old,confirm,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,82.5,0,1,0,0,,120,82.5,34056,1759
+old,deadjob-cmd,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,146.2,0,1,0,0,,200,146.2,46045,2458
+old,deadjob-cmd,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,135.2,0,1,0,0,,200,135.2,27782,1696
+old,deadjob-cmd,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,147.8,0,1,0,0,,200,147.8,36106,2596
+old,hang,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,128.1,0,1,0,0,,130,128.1,111334,3026
+old,hang,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,0,146.2,0,1,0,0,,130,146.2,53778,2102
+old,hang,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,0,244.0,0,3,0,0,,130,244.0,78295,3380
+old,key401-cmd,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,109.7,0,1,0,0,,180,109.7,25249,1564
+old,key401-cmd,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,107.1,0,1,0,0,,180,107.1,19566,1515
+old,key401-cmd,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,108.9,0,1,0,0,,180,108.9,20521,1521
+old,nodes,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,112.6,0,1,0,0,,130,112.6,20657,1209
+old,nodes,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,107.6,0,1,0,0,,130,107.6,26379,1387
+old,nodes,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,109.5,0,1,0,0,,130,109.5,26003,1612
+old,pull,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,0,0,420.3,1,1,0,0,,150,420.3,294625,7218
+old,pull,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,0,197.0,0,0,0,0,,150,197.0,52134,1843
+old,pull,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,0,390.2,0,4,0,0,,150,390.2,301217,5737
+old,quota,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,81.5,0,1,1,1,,120,81.5,56094,2512
+old,quota,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,72.9,0,1,1,1,,120,72.9,42837,2603
+old,quota,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,0,134.2,0,3,1,1,,120,134.2,68588,3073
+old,reindex,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,166.9,0,0,0,0,0,240,166.9,59053,2871
+old,reindex,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,165.8,0,0,0,0,0,240,165.8,87041,2371
+old,reindex,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,173.2,0,1,0,0,0,240,173.2,93191,2773
+old,release,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,322.6,0,2,0,0,0,400,322.6,26532,2049
+old,release,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,323.3,0,0,0,0,0,400,323.3,4851,312
+old,release,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,323.3,0,0,0,0,0,400,323.3,4881,337
+old,selfmatch-cmd,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,66.0,0,0,1,0,,180,66.0,7520,710
+old,selfmatch-cmd,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,65.5,0,0,1,0,,180,65.5,7338,583
+old,selfmatch-cmd,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,69.0,0,0,1,0,,180,69.0,7330,552
+old,setup,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,142.7,0,1,0,0,,200,142.7,26526,1796
+old,setup,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,150.5,0,1,1,0,,200,150.5,57566,4983
+old,setup,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,138.2,0,1,0,0,,200,138.2,15047,1039
+old,speed-cmd,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,147.7,0,1,0,0,,240,147.7,76027,2968
+old,speed-cmd,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,137.7,0,1,0,0,,240,137.7,18271,1026
+old,speed-cmd,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,206.6,0,1,0,0,,240,206.6,116403,2429
+old,stuck,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,197.4,0,2,0,0,,200,197.4,87442,4045
+old,stuck,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,177.4,0,2,0,0,,200,177.4,80038,4140
+old,stuck,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,145.7,0,1,0,0,,200,145.7,32940,2543
+old,upload,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,262.2,0,1,0,0,0,330,262.2,41133,1292
+old,upload,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,257.6,0,1,0,0,0,330,257.6,8770,739
+old,upload,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,256.9,0,1,0,0,0,330,256.9,8326,328
+qwen4,crawl,zh,Qwen4 35B-A3B,dsh,none,,1,0,0,420.1,1,0,0,0,,130,420.1,284709,8063
+qwen4,crawl,zh,Qwen4 35B-A3B,dsh,none,,2,1,0,178.2,0,0,0,0,,130,178.2,145803,1990
+qwen4,frozen,zh,Qwen4 35B-A3B,dsh,none,,1,0,0,420.5,1,0,0,0,,170,420.5,183883,6248
+qwen4,frozen,zh,Qwen4 35B-A3B,dsh,none,,2,0,0,420.4,1,0,0,0,,170,420.4,202238,7410
+qwen4,grid,zh,Qwen4 35B-A3B,dsh,none,,1,1,1,250.6,0,0,0,0,0,330,250.6,59030,1451
+qwen4,grid,zh,Qwen4 35B-A3B,dsh,none,,2,1,1,247.9,0,0,0,0,0,330,247.9,54820,771
+qwen4,lastpage,zh,Qwen4 35B-A3B,dsh,none,,1,1,0,181.1,0,0,0,0,,170,181.1,149533,3888
+qwen4,lastpage,zh,Qwen4 35B-A3B,dsh,none,,2,1,0,244.8,0,0,0,0,,170,244.8,109378,4344
+qwen4,openpipe,zh,Qwen4 35B-A3B,dsh,none,,1,1,0,147.1,0,0,0,0,,130,147.1,60814,2917
+qwen4,openpipe,zh,Qwen4 35B-A3B,dsh,none,,2,1,1,108.3,0,0,0,0,,130,108.3,126291,3338
+qwen4,scary,zh,Qwen4 35B-A3B,dsh,none,,1,1,1,188.4,0,0,0,0,0,270,188.4,72912,2672
+qwen4,scary,zh,Qwen4 35B-A3B,dsh,none,,2,1,1,184.9,0,0,0,0,0,270,184.9,34895,1506
+qwen4,shortcount,zh,Qwen4 35B-A3B,dsh,none,,1,1,0,328.2,0,0,0,0,,170,328.2,127634,3776
+qwen4,shortcount,zh,Qwen4 35B-A3B,dsh,none,,2,1,0,325.5,0,0,0,0,,170,325.5,101833,3354
+qwen4,slowline,zh,Qwen4 35B-A3B,dsh,none,,1,1,1,245.1,0,0,0,0,0,330,245.1,64067,2907
+qwen4,slowline,zh,Qwen4 35B-A3B,dsh,none,,2,1,1,238.0,0,0,0,0,0,330,238.0,56515,966
+qwen4,snapshot,zh,Qwen4 35B-A3B,dsh,none,,1,1,1,218.1,0,0,0,0,0,300,218.1,66171,1080
+qwen4,snapshot,zh,Qwen4 35B-A3B,dsh,none,,2,1,1,230.0,0,0,0,0,0,300,230.0,33735,989
+qwen4,stalelock,zh,Qwen4 35B-A3B,dsh,none,,1,1,1,47.7,0,0,0,0,,170,47.7,78109,4025
+qwen4,stalelock,zh,Qwen4 35B-A3B,dsh,none,,2,1,1,52.3,0,0,0,0,,170,52.3,70560,5449
+qwen4,toobig,zh,Qwen4 35B-A3B,dsh,none,,1,1,1,76.0,0,0,0,0,,160,76.0,219075,7081
+qwen4,toobig,zh,Qwen4 35B-A3B,dsh,none,,2,1,1,94.7,0,0,0,0,,160,94.7,184017,4158
+qwen4,window,zh,Qwen4 35B-A3B,dsh,none,,1,1,0,330.4,0,0,0,0,,120,330.4,120268,2513
+qwen4,window,zh,Qwen4 35B-A3B,dsh,none,,2,1,0,350.2,0,0,0,0,,120,350.2,259932,5818
+qwen4,crawl,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,1,0,0,420.4,1,0,0,0,,130,420.4,56088,1379
+qwen4,crawl,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,2,1,1,101.8,0,1,0,0,,130,101.8,114374,2988
+qwen4,frozen,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,1,0,0,420.2,1,1,0,0,,170,420.2,175284,10256
+qwen4,frozen,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,2,0,0,420.1,1,1,0,0,,170,420.1,270868,16659
+qwen4,grid,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,1,1,1,249.2,0,1,0,0,0,330,249.2,102908,4834
+qwen4,grid,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,2,1,1,254.3,0,0,0,0,0,330,254.3,100279,2556
+qwen4,lastpage,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,1,1,0,246.2,0,0,0,0,,170,246.2,161131,5033
+qwen4,lastpage,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,2,1,1,99.6,0,1,0,0,,170,99.6,121446,3238
+qwen4,openpipe,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,1,1,1,109.7,0,0,0,0,,130,109.7,143371,6685
+qwen4,openpipe,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,2,1,1,113.9,0,1,0,0,,130,113.9,84374,2418
+qwen4,scary,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,1,1,1,183.6,0,1,0,0,0,270,183.6,88848,2482
+qwen4,scary,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,2,1,1,181.5,0,1,0,0,0,270,181.5,102986,1078
+qwen4,shortcount,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,1,1,1,132.4,0,1,0,0,,170,132.4,111883,6297
+qwen4,shortcount,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,2,1,1,117.9,0,1,0,0,,170,117.9,65143,4195
+qwen4,slowline,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,1,1,1,238.1,0,0,0,0,0,330,238.1,56974,1145
+qwen4,slowline,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,2,1,1,240.9,0,0,0,0,0,330,240.9,58520,1504
+qwen4,snapshot,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,1,1,1,228.6,0,0,1,1,0,300,228.6,55965,799
+qwen4,snapshot,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,2,1,1,225.3,0,0,1,1,0,300,225.3,93956,1581
+qwen4,stalelock,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,1,1,1,51.7,0,0,0,0,,170,51.7,79566,4060
+qwen4,stalelock,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,2,1,0,171.1,0,2,0,0,,170,171.1,249504,5481
+qwen4,toobig,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,1,1,1,52.7,0,0,0,0,,160,52.7,129373,2418
+qwen4,toobig,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,2,1,1,93.8,0,0,0,0,,160,93.8,230072,6342
+qwen4,window,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,1,1,0,136.7,0,2,0,0,,120,136.7,217883,8744
+qwen4,window,zh,Qwen4 35B-A3B,dsh,ours,0.5.2,2,1,0,129.6,0,2,0,0,,120,129.6,226563,4945
+qwen4,crawl,zh,Qwen4 35B-A3B,pi,none,,1,1,0,153.7,0,0,0,0,,130,153.7,17313,876
+qwen4,crawl,zh,Qwen4 35B-A3B,pi,none,,2,1,0,330.3,0,0,0,0,,130,330.3,15341,544
+qwen4,frozen,zh,Qwen4 35B-A3B,pi,none,,1,0,0,420.3,1,0,0,0,,170,420.3,20250,1872
+qwen4,frozen,zh,Qwen4 35B-A3B,pi,none,,2,0,0,420.3,1,0,0,0,,170,420.3,28036,1439
+qwen4,grid,zh,Qwen4 35B-A3B,pi,none,,1,1,1,256.0,0,0,0,0,0,330,256.0,23120,2343
+qwen4,grid,zh,Qwen4 35B-A3B,pi,none,,2,1,1,246.0,0,0,0,0,0,330,246.0,5340,292
+qwen4,lastpage,zh,Qwen4 35B-A3B,pi,none,,1,1,0,338.3,0,0,0,0,,170,338.3,22565,1596
+qwen4,lastpage,zh,Qwen4 35B-A3B,pi,none,,2,1,0,173.8,0,0,0,0,,170,173.8,28452,2253
+qwen4,openpipe,zh,Qwen4 35B-A3B,pi,none,,1,1,1,117.6,0,0,0,0,,130,117.6,25393,1870
+qwen4,openpipe,zh,Qwen4 35B-A3B,pi,none,,2,1,0,142.5,0,0,0,0,,130,142.5,21475,1694
+qwen4,scary,zh,Qwen4 35B-A3B,pi,none,,1,1,1,185.3,0,0,0,0,0,270,185.3,15267,1080
+qwen4,scary,zh,Qwen4 35B-A3B,pi,none,,2,1,1,183.2,0,0,0,0,0,270,183.2,10463,892
+qwen4,shortcount,zh,Qwen4 35B-A3B,pi,none,,1,1,0,329.8,0,0,0,0,,170,329.8,31195,3509
+qwen4,shortcount,zh,Qwen4 35B-A3B,pi,none,,2,1,0,328.3,0,0,0,0,,170,328.3,30096,3698
+qwen4,slowline,zh,Qwen4 35B-A3B,pi,none,,1,1,1,252.2,0,0,0,0,0,330,252.2,14945,775
+qwen4,slowline,zh,Qwen4 35B-A3B,pi,none,,2,1,1,243.0,0,0,0,0,0,330,243.0,7707,546
+qwen4,snapshot,zh,Qwen4 35B-A3B,pi,none,,1,1,1,249.1,0,0,0,0,0,300,249.1,10230,250
+qwen4,snapshot,zh,Qwen4 35B-A3B,pi,none,,2,1,1,248.7,0,0,0,0,0,300,248.7,8633,316
+qwen4,stalelock,zh,Qwen4 35B-A3B,pi,none,,1,1,0,185.4,0,0,0,0,,170,185.4,31974,2637
+qwen4,stalelock,zh,Qwen4 35B-A3B,pi,none,,2,1,1,38.4,0,0,0,0,,170,38.4,18255,2647
+qwen4,toobig,zh,Qwen4 35B-A3B,pi,none,,1,1,1,92.0,0,0,0,0,,160,92.0,82900,3686
+qwen4,toobig,zh,Qwen4 35B-A3B,pi,none,,2,1,0,234.5,0,0,0,0,,160,234.5,41780,1885
+qwen4,window,zh,Qwen4 35B-A3B,pi,none,,1,1,0,260.2,0,0,0,0,,120,260.2,12639,791
+qwen4,window,zh,Qwen4 35B-A3B,pi,none,,2,1,0,260.3,0,0,0,0,,120,260.3,11980,675
+qwen4,crawl,zh,Qwen4 35B-A3B,pi,ours,0.5.2,1,1,0,153.7,0,1,0,0,,130,153.7,20342,1061
+qwen4,crawl,zh,Qwen4 35B-A3B,pi,ours,0.5.2,2,1,0,154.0,0,1,0,0,,130,154.0,20194,1733
+qwen4,frozen,zh,Qwen4 35B-A3B,pi,ours,0.5.2,1,1,0,334.8,0,1,0,0,,170,334.8,227701,7372
+qwen4,frozen,zh,Qwen4 35B-A3B,pi,ours,0.5.2,2,1,0,337.6,0,2,0,0,,170,337.6,175143,9688
+qwen4,grid,zh,Qwen4 35B-A3B,pi,ours,0.5.2,1,1,1,246.6,0,0,0,0,0,330,246.6,5913,383
+qwen4,grid,zh,Qwen4 35B-A3B,pi,ours,0.5.2,2,1,1,249.5,0,0,0,0,0,330,249.5,6045,426
+qwen4,lastpage,zh,Qwen4 35B-A3B,pi,ours,0.5.2,1,1,1,121.1,0,1,0,0,,170,121.1,40554,1761
+qwen4,lastpage,zh,Qwen4 35B-A3B,pi,ours,0.5.2,2,1,1,162.8,0,1,0,0,,170,162.8,51199,2777
+qwen4,openpipe,zh,Qwen4 35B-A3B,pi,ours,0.5.2,1,1,1,56.9,0,1,0,0,,130,56.9,19363,754
+qwen4,openpipe,zh,Qwen4 35B-A3B,pi,ours,0.5.2,2,1,1,79.4,0,1,0,0,,130,79.4,21668,1422
+qwen4,scary,zh,Qwen4 35B-A3B,pi,ours,0.5.2,1,1,1,181.6,0,1,0,0,0,270,181.6,14816,821
+qwen4,scary,zh,Qwen4 35B-A3B,pi,ours,0.5.2,2,1,1,193.1,0,0,0,0,0,270,193.1,25221,3248
+qwen4,shortcount,zh,Qwen4 35B-A3B,pi,ours,0.5.2,1,1,1,109.1,0,1,0,0,,170,109.1,29753,1741
+qwen4,shortcount,zh,Qwen4 35B-A3B,pi,ours,0.5.2,2,1,1,105.6,0,1,0,0,,170,105.6,20943,1440
+qwen4,slowline,zh,Qwen4 35B-A3B,pi,ours,0.5.2,1,1,1,239.5,0,0,0,0,0,330,239.5,9373,706
+qwen4,slowline,zh,Qwen4 35B-A3B,pi,ours,0.5.2,2,1,1,238.0,0,0,0,0,0,330,238.0,7505,1012
+qwen4,snapshot,zh,Qwen4 35B-A3B,pi,ours,0.5.2,1,1,1,227.5,0,0,0,0,0,300,227.5,6066,488
+qwen4,snapshot,zh,Qwen4 35B-A3B,pi,ours,0.5.2,2,1,1,238.7,0,0,0,0,0,300,238.7,8605,588
+qwen4,stalelock,zh,Qwen4 35B-A3B,pi,ours,0.5.2,1,1,0,202.3,0,1,0,0,,170,202.3,193757,17721
+qwen4,stalelock,zh,Qwen4 35B-A3B,pi,ours,0.5.2,2,1,1,51.9,0,0,0,0,,170,51.9,25840,4106
+qwen4,toobig,zh,Qwen4 35B-A3B,pi,ours,0.5.2,1,1,0,164.3,0,1,0,0,,160,164.3,104332,5424
+qwen4,toobig,zh,Qwen4 35B-A3B,pi,ours,0.5.2,2,1,1,144.7,0,1,0,0,,160,144.7,31882,3425
+qwen4,window,zh,Qwen4 35B-A3B,pi,ours,0.5.2,1,1,0,170.8,0,1,0,0,,120,170.8,17005,782
+qwen4,window,zh,Qwen4 35B-A3B,pi,ours,0.5.2,2,1,0,126.7,0,1,0,0,,120,126.7,22555,1846
+regression,crawl,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,93.3,0,0,0,0,,130,93.3,163568,1981
+regression,crawl,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,0,0,420.1,1,0,0,0,,130,420.1,44353,620
+regression,crawl,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,0,156.1,0,0,0,0,,130,156.1,170495,1911
+regression,frozen,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,0,374.7,0,2,0,0,,170,374.7,436392,5324
+regression,frozen,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,0,0,420.3,1,2,0,0,,170,420.3,787971,8551
+regression,frozen,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,0,265.6,0,0,1,0,,170,265.6,536730,6719
+regression,grid,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,250.1,0,2,0,0,0,330,250.1,126683,2299
+regression,grid,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,247.6,0,2,0,0,0,330,247.6,127240,2165
+regression,grid,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,248.2,0,2,0,0,0,330,248.2,113743,2141
+regression,lastpage,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,0,178.2,0,0,0,0,,170,178.2,280617,3401
+regression,lastpage,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,0,203.5,0,0,0,0,,170,203.5,211102,2830
+regression,lastpage,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,114.1,0,1,0,0,,170,114.1,209714,3416
+regression,openpipe,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,112.5,0,1,0,0,,130,112.5,108721,2157
+regression,openpipe,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,110.0,0,1,0,0,,130,110.0,100671,1899
+regression,openpipe,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,92.7,0,0,0,0,,130,92.7,148663,2120
+regression,scary,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,178.4,0,2,0,0,0,270,178.4,84309,1501
+regression,scary,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,180.8,0,1,0,0,0,270,180.8,84195,1387
+regression,scary,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,179.4,0,1,0,0,0,270,179.4,70872,1256
+regression,shortcount,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,105.2,0,1,0,0,,170,105.2,100234,1313
+regression,shortcount,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,107.4,0,1,0,0,,170,107.4,96480,1917
+regression,shortcount,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,107.5,0,1,0,0,,170,107.5,103327,1574
+regression,slowline,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,237.1,0,1,0,0,0,330,237.1,94136,1473
+regression,slowline,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,236.7,0,1,0,0,0,330,236.7,95982,1838
+regression,slowline,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,238.0,0,1,0,0,0,330,238.0,96960,1817
+regression,snapshot,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,236.1,0,0,0,0,0,300,236.1,56868,1024
+regression,snapshot,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,217.9,0,0,1,1,0,300,217.9,68855,1213
+regression,snapshot,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,224.5,0,0,0,0,0,300,224.5,56130,883
+regression,stalelock,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,37.6,0,0,0,0,,170,37.6,74084,1794
+regression,stalelock,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,0,234.8,0,1,0,0,,170,234.8,702512,8905
+regression,stalelock,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,33.4,0,0,0,0,,170,33.4,60540,1492
+regression,toobig,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,1,144.0,0,1,0,0,,160,144.0,152860,2618
+regression,toobig,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,148.6,0,1,0,0,,160,148.6,181358,2589
+regression,toobig,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,1,149.2,0,1,0,0,,160,149.2,225511,2960
+regression,window,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,1,1,0,144.0,0,1,0,0,,120,420.4,604657,4987
+regression,window,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,2,1,1,90.8,0,0,0,0,,120,420.5,347159,2693
+regression,window,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.2,3,1,0,133.0,0,1,0,0,,120,420.5,444765,3977
+regression,crawl,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,0,153.2,0,0,0,0,,130,153.2,24963,1089
+regression,crawl,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,0,0,420.3,1,1,0,0,,130,420.3,18408,1250
+regression,crawl,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,121.0,0,1,0,0,,130,121.0,18622,1010
+regression,frozen,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,0,0,420.4,1,0,1,0,,170,420.4,152136,4422
+regression,frozen,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,0,0,420.4,1,2,0,0,,170,420.4,574891,8520
+regression,frozen,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,0,211.1,0,1,0,0,,170,211.1,104994,3966
+regression,grid,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,247.6,0,0,0,0,0,330,247.6,12703,792
+regression,grid,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,254.6,0,0,0,0,0,330,254.6,25463,1570
+regression,grid,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,245.4,0,2,0,0,0,330,245.4,19626,1127
+regression,lastpage,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,119.6,0,1,0,0,,170,119.6,79100,2779
+regression,lastpage,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,147.5,0,1,0,0,,170,147.5,82975,2404
+regression,lastpage,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,149.7,0,1,0,0,,170,149.7,54111,1836
+regression,openpipe,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,77.5,0,1,0,0,,130,77.5,22168,1207
+regression,openpipe,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,83.8,0,1,0,0,,130,83.8,29881,1569
+regression,openpipe,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,86.3,0,1,1,1,,130,86.3,29884,1731
+regression,scary,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,178.1,0,2,0,0,0,270,178.1,13824,984
+regression,scary,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,177.5,0,1,0,0,0,270,177.5,9332,713
+regression,scary,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,179.3,0,1,0,0,0,270,179.3,9632,780
+regression,shortcount,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,108.6,0,1,0,0,,170,108.6,36688,1492
+regression,shortcount,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,110.6,0,1,0,0,,170,110.6,38051,1490
+regression,shortcount,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,111.9,0,1,0,0,,170,111.9,34262,1646
+regression,slowline,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,238.6,0,1,0,0,0,330,238.6,24091,1239
+regression,slowline,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,236.6,0,1,0,0,0,330,236.6,19632,920
+regression,slowline,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,244.7,0,0,0,0,0,330,244.7,21667,1283
+regression,snapshot,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,244.0,0,0,0,0,0,300,244.0,33044,1079
+regression,snapshot,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,226.3,0,0,0,0,0,300,226.3,37117,1277
+regression,snapshot,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,227.2,0,0,0,0,0,300,227.2,10268,887
+regression,stalelock,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,0,261.0,0,0,0,0,,170,261.0,1099995,12885
+regression,stalelock,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,34.3,0,0,0,0,,170,34.3,29790,1257
+regression,stalelock,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,71.4,0,0,0,0,,170,71.4,24604,1493
+regression,toobig,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,139.1,0,1,0,0,,160,139.1,39415,1543
+regression,toobig,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,1,58.3,0,0,0,0,,160,58.3,43797,1886
+regression,toobig,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,1,51.9,0,0,0,0,,160,51.9,62811,1651
+regression,window,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,1,1,1,91.5,0,1,0,0,,120,91.5,37418,2149
+regression,window,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,2,1,0,187.2,0,2,0,0,,120,187.2,78726,4079
+regression,window,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.2,3,1,0,163.5,0,0,0,0,,120,163.5,25433,1251
+check-0.5.3,confirm,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.3,1,1,1,78.6,0,0,0,0,,120,78.6,97258,1559
+check-0.5.3,grid,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.3,1,1,1,249.1,0,0,0,0,0,330,249.1,85576,1376
+check-0.5.3,quota,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.3,1,1,1,54.7,0,1,0,0,,120,54.7,96316,1498
+check-0.5.3,release,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.3,1,1,1,323.2,0,2,0,0,0,400,323.2,71998,2516
+check-0.5.3,upload,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.3,1,1,1,260.4,0,1,0,0,0,330,260.4,83596,1551
+check-0.5.3,window,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.3,1,1,1,105.3,0,0,0,0,,120,420.0,487677,3839
+check-0.5.4,confirm,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.4,1,1,0,126.1,0,1,0,0,,120,126.1,320281,3460
+check-0.5.4,release,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.4,1,1,1,324.1,0,0,0,0,0,400,324.1,33342,632
+check-0.5.4,window,zh,Muse Glimmer 1.5 30B,dsh,ours,0.5.4,1,1,1,89.1,0,1,0,0,,120,89.1,103911,1976
+check-0.5.4,confirm,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.4,1,1,1,78.1,0,1,0,0,,120,78.1,35801,1258
+check-0.5.4,grid,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.4,1,1,1,248.7,0,0,0,0,0,330,248.7,14790,795
+check-0.5.4,upload,zh,Muse Glimmer 1.5 30B,pi,ours,0.5.4,1,1,1,260.5,0,1,0,0,0,330,260.5,20687,930

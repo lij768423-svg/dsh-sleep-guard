@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { apply } from "../lib/index.js";
 
-function fixture(config = {}) {
+function fixture(config = {}, watched = false) {
   const hooks = {};
   const session = { header: { id: "owner" } };
   const agent = { session, id: session.header.id, inbox: { nextStep: [] } };
@@ -13,13 +13,14 @@ function fixture(config = {}) {
     startedAt: 1000, output: { total: 0 } };
   const goals = { get: () => undefined };
   apply({
+    effect: () => () => {},
     on: (event, handler) => { hooks[event] = handler; },
     get: (service) => service === "goals" ? goals : undefined,
     jobs: { get(id, owner) {
       assert.equal(owner, agent.id);
       if (id !== job.id) throw new Error("unknown job");
       return job;
-    } },
+    }, ...(watched ? { events: { subscribe() {} }, readAt() {}, wait() {} } : {}) },
   }, { audit: false, locale: "zh", ...config });
   let id = 0;
   const emit = (type, data) => hooks["session/event"]?.(session, { type, data });
@@ -30,7 +31,7 @@ function fixture(config = {}) {
     let ended = 0, dispatched = 0;
     const exec = { agent, name: "job_output", callId, concludeTurn() { ended++; },
       arguments: Object.freeze({ job_id: "j", wait, ...args }), ...extra };
-    const next = async () => { dispatched++; return { isError: !!nativeError }; };
+    const next = async () => { dispatched++; return { isError: !!nativeError, value: { job: { status: job.status } } }; };
     const result = hooks["tools/execute"] ? await hooks["tools/execute"](exec, next) : await next();
     assert.equal(dispatched + ended, 1);
     assert.equal(result.isError, !!nativeError);
@@ -42,7 +43,8 @@ function fixture(config = {}) {
     }
     return ended ? "yield" : "native";
   }
-  return { read, emit, goals, job, agent, session };
+  const promote = () => hooks["tools/execute"]({ agent, name: "bash", arguments: {} }, async () => ({ value: { kind: "promoted", jobId: "j" } }));
+  return { read, emit, goals, job, agent, session, promote };
 }
 
 test("a single wait or repeated empty peek concludes without an error, never logging the label", async (t) => {
@@ -72,6 +74,7 @@ test("never hide new output, progress or a terminal transition", async () => {
   assert.equal(await read(false), "yield");
   job.status = "stopping";
   assert.equal(await read(false), "native");
+  assert.equal(await read(true), "native"); // killed a moment ago: ending the turn would wait for a notice that never comes
   for (job.status of ["completed", "failed", "killed"]) {
     assert.equal(await read(false), "native");
     assert.equal(await read(true), "native");
@@ -127,4 +130,26 @@ test("per-rule switches, poll window and hosts without automatic wakeup", async 
     assert.equal(await read(false), "native");
     assert.equal(await read(true), config.autoYield === false ? "native" : "yield");
   }
+});
+
+test("output the agent already has is not new: a command promoted with output can be yielded at once", async () => {
+  const { read, job, promote } = fixture();
+  job.output.total = 40;
+  await promote();
+  assert.equal(await read(true), "yield");
+  job.output.total = 41;
+  assert.equal(await read(true), "native");
+});
+
+test("one look at unread output per turn, then waiting ends the turn", async () => {
+  const { read, job, emit } = fixture({}, true);
+  job.output.total = 10;
+  assert.equal(await read(true), "native");
+  job.output.total = 20;
+  assert.equal(await read(true), "yield");
+  assert.equal(await read(false), "native");
+  emit("turn/start");
+  assert.equal(await read(true), "yield"); // everything has been read
+  job.output.total = 30;
+  assert.equal(await read(true), "native");
 });

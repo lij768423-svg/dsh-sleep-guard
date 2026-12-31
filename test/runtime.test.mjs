@@ -43,7 +43,8 @@ for (const { name, poll, early } of scenarios) {
     ctx.provide("systemPrompt", { tools() {}, section() {}, getSectionOrder: () => 10 });
     await ctx.plugin((await load("dsh-tools")).ToolsService);
     await ctx.plugin((await load("dsh-jobs-local")).LocalJobRegistry, {});
-    await ctx.plugin(await load("dsh-tool-executor-native"));
+    // DSH 0.3 renamed the native dispatcher.
+    await ctx.plugin(await load("dsh-tool-registry-native").catch(() => load("dsh-tool-executor-native")));
     await ctx.plugin(await load("dsh-tool-jobs"), { waitTimeoutMs: 200, inlineOutputBytes: early ? 2048 : 0 });
     await ctx.plugin(guard, { locale: "zh", audit: false, autoYield: true });
 

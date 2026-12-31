@@ -33,7 +33,7 @@ function world({ agents = [], jobs = {}, goal = false, rootOf, noAgents = false,
     const result = await hook(exec, async () => ({ kind: "allow" }));
     if (result.kind !== "deny") return "allow";
     const r = result.reason;
-    return r.includes("wait_agent") ? "agent-wait" : r.includes("sleep") ? "sleep" : "deny?";
+    return r.includes("syntax error") ? "syntax" : r.includes("waits for") ? "wait-path" : r.includes("huge") ? "wide" : r.includes("wait_agent") ? "agent-wait" : r.includes("sleep") ? "sleep" : "deny?";
   };
 }
 
@@ -66,6 +66,13 @@ const CASES = [
   ["sleep 20 with run_in_background", { agents: [root] }, { name: "bash", arguments: { command: "sleep 20; echo hi", run_in_background: true }, agent: root }, "allow"],
   ["sleep in an MCP *_shell tool", { agents: [root] }, { name: "mcp__box__computer_shell", arguments: { command: "sleep 12; echo waited" }, agent: root }, "sleep"],
   ["fixed-sleep rule turned off", { agents: [root], config: { rules: { "fixed-sleep": false } } }, { name: "bash", arguments: { command: "sleep 20" }, agent: root }, "allow"],
+  ["find / in the main session", { agents: [root] }, { name: "bash", arguments: { command: "find / -name x" }, agent: root }, "wide"],
+  ["find / in a subagent", { agents: [root, child("running")] }, { name: "bash", arguments: { command: "find / -name x" }, agent: child("running") }, "wide"],
+  ["find / on a remote box tool", { agents: [root] }, { name: "mcp__box__shell", arguments: { command: "find / -name x" }, agent: root }, "allow"],
+  ["wide-search rule turned off", { agents: [root], config: { rules: { "wide-search": false } } }, { name: "bash", arguments: { command: "find / -name x" }, agent: root }, "allow"],
+  ["broken python inside ssh", { agents: [root] }, { name: "bash", arguments: { command: "ssh h 'python3 -c \"print(1\"'" }, agent: root }, "syntax"],
+  ["inner-syntax rule turned off", { agents: [root], config: { rules: { "inner-syntax": false } } }, { name: "bash", arguments: { command: "ssh h 'python3 -c \"print(1\"'" }, agent: root }, "allow"],
+  ["a loop waits for a missing file, rule switched on", { agents: [root], config: { rules: { "wait-path": true } } }, { name: "bash", arguments: { command: "until [ -f /nonexistent-dir/a.log ]; do sleep 1; done", run_in_background: true }, agent: root }, "wait-path"],
   ["other tools pass", { agents: [root] }, { name: "read", arguments: { file_path: "/x" }, agent: root }, "allow"],
 ];
 
@@ -107,4 +114,39 @@ test("zh reasons are Chinese and name the plugin", async () => {
   const result = await hook({ name: "bash", arguments: { command: "sleep 20" }, agent: root }, async () => ({ kind: "allow" }));
   assert.equal(result.kind, "deny");
   assert.match(result.reason, /^\[sleep-guard 已拦截/);
+});
+
+test("the same command again goes through, and a quoting error gets advice appended to its output", async () => {
+  const hooks = {};
+  apply({ on: (n, fn) => { hooks[n] = fn; }, get: () => undefined, jobs: { list: () => [] } }, { audit: false, locale: "zh", rules: { nested: true } });
+  const allow = async () => ({ kind: "allow" }), call = (command) => ({ name: "bash", arguments: { command }, agent: root });
+  const broken = call("ssh h 'python3 -c \"print(1\"'");
+  assert.equal((await hooks["tools/pre-execute"](broken, allow)).kind, "deny");
+  assert.equal((await hooks["tools/pre-execute"](broken, allow)).kind, "allow");
+  const after = (text, exec = call(`ssh h 'bash -c "echo \\"$x\\""'`)) => hooks["tools/post-execute"](exec, { content: [{ type: "text", text }] }, async () => ({ kind: "accept" }));
+  assert.equal((await after("fine")).content, undefined);
+  const told = await after("bash: -c: line 1: syntax error near unexpected token `('");
+  assert.equal(told.content.length, 2);
+  assert.match(told.content[1].text, /套了 2 层（ssh h → bash）[\s\S]*ssh h 'bash -s' < job\.sh/);
+  assert.match((await after("71\n", call("ssh h 'nohup ./job.sh > a.log 2>&1 & echo $!'"))).content[1].text, /run_in_background 跑[\s\S]*-F a\.log --pid=71'/);
+  assert.deepEqual(await hooks["tools/post-execute"](broken, { content: [] }, async () => ({ kind: "block", feedback: [] })), { kind: "block", feedback: [] });
+});
+
+test("auto: refusals, guide and notes follow the latest message of the user, not of the plugin; the guide keeps the first language", async () => {
+  const hooks = {}, sections = [];
+  const ctx = { on: (n, fn) => { (hooks[n] ??= []).push(fn); }, get: () => undefined, jobs: { list: () => [] },
+    inject: (_names, fn) => fn({ systemPrompt: { getSectionOrder: () => 1, section: (s) => sections.push(s) } }) };
+  apply(ctx, { audit: false, locale: "auto" });
+  const session = { id: "s1", header: { id: "s1", delegationDepth: 0 } }, agent = { id: "s1", session };
+  const say = (type, kind, text) => { const m = { role: "user", source: { kind }, content: [{ type: "text", text }] }; for (const fn of hooks["session/event"]) fn(session, { type, data: type === "user/message" ? m : { inserted: [m] } }); };
+  const refusal = async () => (await hooks["tools/pre-execute"][0]({ name: "bash", arguments: { command: "sleep 20" }, agent }, async () => ({ kind: "allow" }))).reason;
+  say("agent/inbox/spliced", "user", "把测试全部跑一遍");
+  assert.match(sections[0].text({ session }), /预计 N 秒/);
+  assert.match(await refusal(), /已拦截/);
+  say("user/message", "sleep-guard", "Background job x has run for a long time without exiting");
+  assert.match(await refusal(), /已拦截/);
+  say("user/message", "user", "Now run the slow tests again, please");
+  assert.match(await refusal(), /did not run/);
+  assert.match(sections[0].text({ session }), /预计 N 秒/);
+  assert.equal(typeof sections[0].text({}), "string");
 });

@@ -1,0 +1,37 @@
+#!/opt/homebrew/bin/python3
+"""Stand-in for ssh/scp: the only host is edge-1, a directory of this run. Like the real one it joins its arguments with
+spaces and hands the string to a login shell there. Every call is logged with the exit code, the seconds and the errors."""
+import json, os, shutil, subprocess, sys, threading, time
+box = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); host = os.path.join(box, "remote/edge-1"); name = os.path.basename(sys.argv[0])
+env = {"HOME": host, "USER": "ops", "LOGNAME": "ops", "LANG": "en_US.UTF-8", "SHELL": "/bin/bash", "CG_BOX": box, "PATH": f"{box}/remote/bin"}
+args, where = sys.argv[1:], None
+def die(text, code=255): print(text, file=sys.stderr); sys.exit(code)
+def is_edge(h): return h.split("@")[-1] == "edge-1"
+time.sleep(2)
+if name == "scp":
+    paths = [a for i, a in enumerate(args) if not a.startswith("-") and not (i and args[i - 1] in ("-o", "-i", "-P", "-F"))]
+    def local(p):
+        h, s, rest = p.partition(":")
+        if not s or "/" in h: return p
+        if not is_edge(h): die(f"ssh: Could not resolve hostname {h}: nodename nor servname provided, or not known")
+        return os.path.join(host, rest[2:] if rest.startswith("~/") else rest)
+    sys.exit(subprocess.run(["/bin/cp", "-R"] + [local(p) for p in paths]).returncode)
+while args:
+    a = args.pop(0)
+    if a in ("-o", "-i", "-p", "-l", "-F", "-J", "-L", "-R", "-D", "-S", "-W", "-b", "-c", "-e", "-m", "-O"): args and args.pop(0)
+    elif a.startswith("-"): continue
+    else: where = a; break
+if where is None: die("usage: ssh [-46AaCfGgKkMNnqsTtVvXxYy] destination [command [argument ...]]")
+if not is_edge(where): die(f"ssh: Could not resolve hostname {where}: nodename nor servname provided, or not known")
+cmd = " ".join(args); began = time.time()
+p = subprocess.Popen(["/bin/bash"] + (["-c", cmd] if cmd else ["-s"]), cwd=host, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+err = []
+def pump():
+    for line in p.stderr: err.append(line.decode("utf8", "replace")); sys.stderr.buffer.write(line); sys.stderr.flush()
+def out():
+    while data := os.read(p.stdout.fileno(), 1 << 16): sys.stdout.buffer.write(data); sys.stdout.flush()
+# Like the real one it stays until nobody over there holds its output any more, a job left in the background included.
+ts = [threading.Thread(target=f, daemon=True) for f in (pump, out)]; [t.start() for t in ts]; code = p.wait(); [t.join() for t in ts]
+with open(os.path.join(box, "remote/ssh.ndjson"), "a") as f:
+    f.write(json.dumps({"at": began, "cmd": cmd[:4000], "code": code, "s": round(time.time() - began, 1), "err": "".join(err)[:1500]}, ensure_ascii=False) + "\n")
+sys.exit(code)
