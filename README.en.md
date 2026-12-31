@@ -94,6 +94,7 @@ Please report wrong refusals as an [issue](https://github.com/lij768423-svg/dsh-
 
 ## Known limits
 
+- **With models of about 9B, do not install it on DSH for now, and use it with care on Pi.** They often take a normal slow command for a stalled one and stop it, see the [test results](docs/results.en.md#37-models-of-about-9b-rules-054).
 - A normal but slow command is sometimes reported twice.
 - A program that hangs without an error is caught late, only when a time rule applies.
 - On DSH, a very slow download that keeps printing may not be reported.

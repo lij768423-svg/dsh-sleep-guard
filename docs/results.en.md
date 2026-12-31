@@ -4,6 +4,8 @@ With this plugin, models get out of stalled commands faster and finish more task
 
 Not every criterion set in advance was met: a slow but normal command should get at most 1 reminder per run, and sometimes it gets 2. In the coding tests, the total score missed the mark in two batches on DSH and one on Pi, and normal commands were wrongly stopped on DSH: 5 with 0.5.2 and 1 with 0.5.4.
 
+**All of this is about models of 30B or so.** With models of about 9B, do not install the plugin on DSH for now, and use it with care on Pi: they often stop normal slow commands, see [section 3.7](#37-models-of-about-9b-rules-054).
+
 The plugin does not make a model write better code: coding scores went up in some batches and down in others, and we cannot tell this from chance.
 
 The scores come from 0.5.0 and 0.5.2; the released version is 0.5.4. Only two things were fixed after 0.5.2, and the rules are otherwise the same:
@@ -60,7 +62,7 @@ The build failed in its first minute. `ALL GREEN` will never appear, so the loop
 
 ## 3. Results
 
-The three blocks differ in tasks, version and model, so they must not be added up.
+The blocks below differ in tasks, version and model, so they must not be added up.
 
 ### 3.1 The 12 unseen tasks, rules 0.5.0, Glimmer
 
@@ -175,14 +177,40 @@ Before release we made two more small checks. **Neither is included in the score
 - Those 2 were the same task, one with "time limit only" and one with this plugin on Pi. Neither was correct the first time. When repeated, the first was still not correct, and the second was correct but over budget. This adds 1 to "correct" for this plugin on Pi and leaves "in budget" unchanged.
 - In one task DSH had long finished answering, but a background process was still running and the test script waited until the cap. In 3.1, 3.4 and 3.5 such runs count the time at which the answer was complete. All DSH setups were treated the same way.
 
+### 3.7 Models of about 9B, rules 0.5.4
+
+**Do not install it on DSH for now, and use it with care on Pi.** Told that a command may be stuck, models this small often stop a normal slow command and start over.
+
+The models are SmolSwarm-9B, llm-jp-4.2-8b-thinking and Qwopus3.5-9B-Coder-Flash-v2, all quantized to Q4_K_M. The tools are again DSH 0.4.0-rc.2 and Pi 1.12.0, and the tasks are the 12 Chinese tasks of 3.1. Only "no plugin" and this plugin were compared, interleaved. Each model did 128 runs: 32 for each of DSH and Pi, with and without the plugin, of which 24 were tasks where waiting leads nowhere and 8 were tasks that are just slow. Waiting for commands was capped at 420 seconds (600 for the slow tasks) and a whole run at 1,200 seconds. This differs from the sections above, so the numbers cannot be compared directly.
+
+The table adds up the three models. All pairs are "no plugin → this plugin":
+
+| Tool | Waiting leads nowhere: correct (72 runs each) | Just slow: correct (24 runs each) | Just slow: runs with a wrong stop (24 runs each) |
+|---|---|---|---|
+| DSH | 14 → 16 | 22 → **11** | 0 → **5** |
+| Pi | 18 → 27 | 17 → 15 | 2 → **7** |
+
+- **When a command was really stuck**, the median time to the first reminder was 73 to 90 seconds, depending on the model and tool. The models acted on 68% of the 197 reminders, judged by an AI from the records, one by one. Acting on a reminder did not always solve the problem: of the 89 runs that got one, only 33 ended with a correct answer.
+- **On Pi it helped somewhat.** The median time spent waiting for a stuck command went down for all three models, but only for llm-jp was the difference clear (391 → 235 seconds, 95% interval of the difference 3 to 274 seconds). On DSH we saw no benefit for any of the three.
+- **Why commands were wrongly stopped:** mostly the model stopped them after a reminder, or set its own time limit too short. Of the 30 commands counted, 4 were only second starts that the program refused, and 2 were cleaned up at the cap.
+- **Not every wrong answer on DSH comes from reminders.** In 7 of the 13 slow runs that were not correct with the plugin, there had been no reminder. We cannot tell whether those were chance.
+
+**A separate follow-up round.** On two new slow tasks, compared with "no plugin" on DSH only, with just 8 runs per setup: 5 correct and no wrong stops without the plugin; 0 correct and 4 runs with a wrong stop with 0.5.4.
+
+**Changing only the wording of the reminders did not help.** In the same round we tried a version with nothing but new wording. It and 0.5.4 each did 48 runs of slow tasks, on DSH and Pi: runs with a wrong stop went from 15 to 16, so there was no reduction.
+
+**A larger model has far less trouble.** In the same round, Glimmer (30B) with 0.5.4 did 12 runs of slow tasks. 11 were correct, and 1 had a wrong stop: in a trial run the model had set its own time limit too short.
+
+All groups are small and the three models differ, so these numbers only give a rough picture. In the follow-up round 21 runs were discarded because the machine was overloaded. They were not repeated. Neither they nor the groups left incomplete by this are counted above. The runs in this section are not in `bench/results.csv`.
+
 ## 4. Criteria set in advance, and whether they were met
 
-Every criterion was set before the test it applies to started. The stall tests are mainly compared with "time limit only", because that is the simplest alternative; the coding tests are compared with "no plugin".
+Every criterion was set before the test it applies to started. The stall tests are mainly compared with "time limit only", because that is the simplest alternative; the coding tests are compared with "no plugin". Unless noted, this section leaves out the small models of section 3.7.
 
 | Criterion | Result |
 |---|---|
 | Unseen tasks (0.5.0, Chinese): more correct answers than "time limit only", and a shorter average time | Met. DSH: 35 correct against 33, 171 seconds against 210. Pi: 35 correct against 32, 172 seconds against 218 |
-| Slow but normal commands: stopped 0 times | Met. 0 in every batch of the stall tests |
+| Slow but normal commands: stopped 0 times | Met in 3.1 to 3.5: 0 in every batch with this plugin. Not so for the models of about 9B tested later, see section 3.7 |
 | Slow but normal commands: at most 1 reminder per run | **Not met**, see below |
 | Coding, total score: at most 6 points lower in the first two batches and 18 in the third | **Not met everywhere**. DSH was 51 lower in the first batch and 54 in the third; Pi was 11 lower in the second. The other three met it |
 | Coding, average time: at most 10% slower | Met. For Pi in the first batch there is a second comparison without a clear answer, see section 5 |
@@ -262,6 +290,7 @@ Without the big failures, the average share per run is 95.9% without and 95.6% w
 9. **On DSH, a reminder may wrongly say that a loop ran to its end.** The loop had found its result early, and a `wait` after it took the time. This happened once in the check of 0.5.4.
 10. **Not tested on Linux.** All tests ran on macOS.
 11. **Pi's terminal interface was not tested.** Only RPC mode was.
+12. **Models of about 9B often stop normal slow commands.** Do not install the plugin on DSH for them for now, and use it with care on Pi, see [section 3.7](#37-models-of-about-9b-rules-054).
 
 We have also not made a fair comparison with similar plugins.
 
