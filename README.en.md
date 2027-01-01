@@ -111,6 +111,10 @@ Please report wrong refusals as an [issue](https://github.com/lij768423-svg/dsh-
 - [Test results](docs/results.en.md)
 - [Changelog](CHANGELOG.md)
 
+## Friendly links
+
+- [LINUX DO](https://linux.do/): a Chinese tech community
+
 ## License
 
 [MIT](LICENSE)

@@ -111,6 +111,10 @@ Pi 写在 `~/.pi/agent/sleep-guard.json`：
 - [测试结果](docs/results.zh.md)
 - [更新记录](CHANGELOG.md)（英文）
 
+## 友情链接
+
+- [LINUX DO](https://linux.do/)：中文技术社区
+
 ## 许可
 
 [MIT](LICENSE)
