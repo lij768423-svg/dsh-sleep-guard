@@ -432,3 +432,25 @@ test("a record that cannot be written goes to stderr, and the call still succeed
   for (const hooks of [{},{failed() { throw new Error("session replaced"); }}]) assert.equal((await world({},{},0.5,hooks)("sleep 1.5")).running,"job-1");
   assert.deepEqual(lines.filter(l => l.startsWith("[guard]")),Array(2).fill("[guard] advice failed: broken on purpose\n"));
 });
+
+test("nix: idle client, no output, the work in a process of another group: never stopped, waited for to the end; the same under an ordinary name is stopped", async () => {
+  const bin = join(cwd,"nixbin"); mkdirSync(bin,{recursive:true});
+  // The client starts a builder in a session of its own and sleeps until that is done, as nix does with its daemon.
+  const client = `#!${process.execPath}
+const {spawn} = require("node:child_process"), {existsSync} = require("node:fs"), done = process.argv[1]+"."+process.pid;
+spawn("/bin/bash",["-c",'while ((SECONDS<7)); do :; done; echo ok > "$0"',done],{detached:true,stdio:"ignore"}).unref();
+const t = setInterval(() => { if (existsSync(done)) { clearInterval(t); console.log("/nix/store/built"); } },200);\n`;
+  for (const name of ["nix","render"]) writeFileSync(join(bin,name),client,{mode:0o755});
+  const make = () => { const log = [], run = world({againSec:0.5,lateSec:0.2},{},0.3,{mode:"rpc",ended:job => log.push(job.report()),notice:(job,text) => log.push(text)}); return {log,run}; };
+  const a = make(), b = make(), c = make(), path = `PATH=${bin}:$PATH `;
+  const first = await Promise.all([a.run(path+"nix build .#x"),b.run(path+"nix run .#x"),c.run(path+"render page.html")]);
+  try {
+    for (const r of first) assert.ok(r.running);
+    assert.match(first[0].text,/nixbld/); assert.match(first[2].text,/先看它占不占 CPU/);
+    const waits = [a,b].map(x => x.run("guard-job wait job-1"));
+    for (const end = Date.now()+6000; c.run.running().length && Date.now() < end;) await delay(50);
+    assert.deepEqual(c.run.running(),[]); assert.match(c.log.at(-1),/退出码 124/);
+    for (const x of [a,b]) assert.deepEqual(x.run.running(),["job-1"]);
+    for (const r of await Promise.all(waits)) { assert.equal(r.code,0); assert.match(r.text,/\/nix\/store\/built/); assert.doesNotMatch(r.text,/没有再等|没有在干活/); }
+  } finally { for (const x of [a,b,c]) await x.run("guard-job stop job-1"); }
+});

@@ -46,14 +46,14 @@ The plugin only reads the output. Each reminder ends with two or three things to
 |---|---|
 | `early-error` | A clear error, then 5 seconds without output or an exit; or the same error 3 times after 15 seconds; or at least 5 failed items that make up four fifths of the output |
 | `slow-progress` | After 15 seconds, a `done/total` counter needs 30 more minutes or more |
-| `overtime` | Twice the estimate and at least 15 seconds past it. Without an estimate, on DSH after 90 seconds if the last 45 were silent, 150 for copies and downloads, never for builds and tests; for Pi see below |
+| `overtime` | Twice the estimate and at least 15 seconds past it. Without an estimate, on DSH after 90 seconds if the last 45 were silent, 150 for copies, downloads and programs started by nix (`nix run`, `nix develop -c`), never for builds and tests, `nix build` and the like included; for Pi see below |
 | `loop-check` | A wait loop has run for 90 seconds and its condition does not hold. Loops limited to about two minutes are left alone |
 | `stalled` | Still no output 75 seconds after a reminder to which the model named no time; or 10 minutes without new output |
 
 - At most 4 reminders per job. When the model answers "about N more minutes", nothing is said before then, except for a new error or ten silent minutes.
 - Servers and tunnels started with `run_in_background` are not reported for running long or being silent.
 - On DSH the plugin never stops a command. An idle model is woken; a wait for that command ends early while the command goes on.
-- On Pi a command without `timeout` is handed back after 90 seconds (60 without any output) and goes on as `job-1` and so on. One that never prints anything, uses no CPU and was reminded about twice is stopped.
+- On Pi a command without `timeout` is handed back after 90 seconds (60 without any output) and goes on as `job-1` and so on. One that never prints anything, uses no CPU and was reminded about twice is stopped; builds, tests, downloads and nix commands that build or run something are not.
 
 ### Advice added to a result
 

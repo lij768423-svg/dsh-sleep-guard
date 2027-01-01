@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **nix**: building and fetching with `nix build`, `nix-build`, `nixos-rebuild switch`, `darwin-rebuild`, `home-manager switch`, `nix flake check`, `nix-env -i`, `nix profile install`, `nix-store -r`, and `nix develop`, `nix shell` or `nix-shell` without a command, now counts as a build: on DSH no reminder after 90 seconds, on Pi never stopped automatically and never called "not working".
+- A program that nix runs (`nix run`, `nix develop -c`, `nix shell -c`, `nix-shell --run`) may hang like any other, but the process of nix is also idle while its daemon prepares the environment. So on DSH it is reported once, after 150 seconds, and on Pi it is never stopped automatically. If the program is itself a build (`nix develop -c make`), it counts as one.
+- Reminders for nix say how to look at the builders of `nix-daemon` and to use `-L`, instead of asking whether the command uses CPU.
+- `make` without arguments and `bazel build` count as builds too.
+
 ## 0.5.4
 
 The first release since 0.1.1. It grew from a guard against idle waits into one against commands that hang.

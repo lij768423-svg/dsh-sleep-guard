@@ -99,6 +99,7 @@ Pi 写在 `~/.pi/agent/sleep-guard.json`：
 - 程序自己卡死又不报错时，救得比较慢，要等到时间规则触发。
 - 在 DSH 上，很慢但一直有输出的下载可能不提醒。
 - 在 DSH 上，固定等 5 秒及以上一般会拦，偶尔会拦到正常的测试命令。嫌严可以把 `fixedSleepMaxSec` 调大，见[配置说明](docs/reference.zh.md#dsh-配置)。
+- `nix run`、`nix develop -c` 这类由 nix 拉起的程序，真卡住了在 Pi 上也不会自动停，只提醒。
 - 它只能提醒，模型不一定照做。
 - 写在自定义函数或脚本里的远程等待，可能漏拦。
 - 在 Pi 上，Python 的输出接 `head`、`grep -q` 或 `sed 1q` 时，仍可能误报错误码。

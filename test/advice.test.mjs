@@ -1,7 +1,7 @@
 // The shared command rules: what is refused, what is left alone, and what the agent reads.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { looksInto, followText, mayStop, selfMatch, waitLoop, ranOutText, ADVICE_DEFAULTS, createHistory, editsFiles, fixes, isEdit, kindOf, normalize, overtimeAt, overtimeText, parseEstimate, refusalText, review, stoppedText, wideSearch } from "../lib/advice.js";
+import { looksInto, followText, mayStop, nixWork, selfMatch, waitLoop, ranOutText, ADVICE_DEFAULTS, createHistory, editsFiles, fixes, isEdit, kindOf, normalize, overtimeAt, overtimeText, parseEstimate, refusalText, review, stoppedText, wideSearch } from "../lib/advice.js";
 
 const where = { home: "/Users/me", cwd: "/Users/me/work/app", mac: true };
 const WIDE = [
@@ -321,4 +321,41 @@ test("suggestions with escaped quotes over several layers; without suggestions t
     refusalText({ rule: "wide-search", tool: "find", root: "/", pattern: command, mac: true }, locale, failed),
   ]) assert.doesNotMatch(text.replace(/\S*(?:输出|of output)[：:]\nline/, ""), /[：:，,]\s*(?:\n|$)|\n\n|undefined|What to check|可以这样查/);
   assert.equal(errors.length, 14);
+});
+
+test("nix: building is a build, a program run by nix is reminded once and never stopped, short commands stay ordinary", () => {
+  const ordinary = { seconds: 90, quiet: 45, again: true };
+  const build = ["nix build", "nix build .#x -L", "nix --extra-experimental-features 'nix-command flakes' build .#x", "nix --option cores 4 build", "nix-build", "nix-build '<nixpkgs>' -A hello",
+    "sudo nixos-rebuild switch --flake .#h", "darwin-rebuild switch", "home-manager switch", "nix flake check", "nix-env -iA nixpkgs.hello", "nix-env -f '<nixpkgs>' -iA hello", "nix profile install nixpkgs#hello", "nix-store -r /nix/store/x.drv",
+    "nix develop", "nix shell nixpkgs#hello", "nix-shell", "nix-shell -p hello", "timeout 900 nix build", "cd a && nix build && ./result/bin/x", "ssh box 'cd /etc/nixos && nixos-rebuild switch'", "bash -c \"nix build\"",
+    "nix develop -c make", "nix develop -c bash -c 'cd x && make'", "nix-shell --run make", "nix develop -c npm test"];
+  for (const c of build) { assert.equal(overtimeAt(c), undefined, c); assert.ok(!mayStop(c), c); assert.equal(nixWork(c)?.type, "build", c); }
+  for (const c of ["nix run nixpkgs#hello", "nix run .#app -- --version", "nix develop -c ./run.sh", "nix develop .#a --command python3 a.py --n 3", "nix shell nixpkgs#hello -c hello --help", "nix env shell nixpkgs#hello -c hello", "nix-shell -p hello --run hello", "nix-shell --run 'find . -name x'", "echo ls | nix-shell -p hello", "nix fmt"]) {
+    assert.deepEqual(overtimeAt(c), { seconds: 150, quiet: 45 }, c); assert.ok(!mayStop(c), c); assert.equal(nixWork(c)?.type, "run", c);
+  }
+  for (const c of ["nix eval .#x", "nix eval nixpkgs#build", "nix --version", "nix build --help", "nix build --dry-run .#x", "nix search nixpkgs hello", "nix flake show", "nix flake check --no-build", "nix profile list", "nix-env -q", "nix-store -q --tree /run/current-system", "nixos-rebuild list-generations", "home-manager generations",
+    "grep -rn \"nix build\" docs", "echo nix build", "cat ~/.config/nix/nix.conf"]) { assert.deepEqual(overtimeAt(c), ordinary, c); assert.equal(nixWork(c), undefined, c); }
+  for (const c of ["nix eval .#x", "nix --version", "nix flake show", "nix-env -q", "home-manager generations"]) assert.ok(mayStop(c), c);
+  // An estimate counts as for any command, without the "most likely it hangs" that follows for others.
+  assert.deepEqual(overtimeAt("# est 60s\nnix build"), { seconds: 120, quiet: 0, estimate: 60 });
+});
+
+test("make without arguments and bazel build are builds; other tools and mere mentions are not", () => {
+  for (const c of ["make", "make -j8", "cd x && make", "(make)", "make; echo $?", "make\n./app", "sudo make", "ssh box make", "bazel build //x", "bazel --output_base=/tmp/b build //x"]) { assert.equal(overtimeAt(c), undefined, c); assert.ok(!mayStop(c), c); }
+  for (const c of ["which make", "ls /usr/bin/make", "echo make", "./make", "bazel query //...", "bazel clean", "ninja", "python3 a.py", "render a.html"]) assert.equal(overtimeAt(c)?.seconds, c === "./make" ? undefined : 90, c);
+});
+
+test("reminders for nix look at the builders of the daemon, not at the process of nix", () => {
+  const say = (command, locale = "zh", recent = "") => overtimeText({ command, seconds: 700, recent, stop: "S", keep: "K" }, locale), ps = 'ps -eo user,pid,etime,time,command | grep -E "[n]ixbld|[n]ix-daemon" | cut -c1-150';
+  for (const [l, re] of [["zh", /不占 CPU、没有输出都正常/], ["en", /no CPU use and no output from this command are normal/]]) for (const recent of ["", "building '/nix/store/a.drv'..."]) {
+    const text = say("nix build .#x", l, recent);
+    assert.match(text, re); assert.ok(text.includes(`${ps}\n`)); assert.match(text, /df -h \/nix\n[\s\S]*nix build -L/); assert.doesNotMatch(text, /先看它占不占 CPU|See whether it uses CPU|等输入|waits for input/);
+  }
+  assert.doesNotMatch(say("nix build -L .#x"), /下次加 -L/);
+  assert.doesNotMatch(say("nix-build"), /-L/); // prints the log anyway and does not know -L
+  assert.ok(say("ssh box 'nixos-rebuild switch'").includes(`ssh box '${ps}'\n`));
+  assert.match(say("nix run .#x"), /它可能卡住[\s\S]*按普通程序查它[\s\S]*\.\/result\/bin\//);
+  assert.match(say("nix-shell -p a --run b"), /nix-shell … --run true/);
+  assert.match(say("render a.html"), /先看它占不占 CPU/);
+  assert.ok(fixes("nix build", false)[0].endsWith(ps));
 });

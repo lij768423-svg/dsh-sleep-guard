@@ -99,6 +99,7 @@ Please report wrong refusals as an [issue](https://github.com/lij768423-svg/dsh-
 - A program that hangs without an error is caught late, only when a time rule applies.
 - On DSH, a very slow download that keeps printing may not be reported.
 - On DSH, a fixed wait of 5 seconds or more is generally refused, and now and then this hits a normal test command. If that is too strict, raise `fixedSleepMaxSec`, see the [settings](docs/reference.en.md#dsh-settings).
+- A program started by nix (`nix run`, `nix develop -c`) is not stopped automatically on Pi even if it really hangs, only reported.
 - The plugin can only remind. The model may not act on it.
 - Remote waits inside your own shell functions or scripts may get through.
 - On Pi, Python output piped into `head`, `grep -q` or `sed 1q` can still be reported with a wrong exit code.

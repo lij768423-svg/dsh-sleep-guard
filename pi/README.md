@@ -23,7 +23,7 @@ Do not load it together with another extension that replaces `bash`.
 - **While it runs**: a command without `timeout` is handed back after 90 seconds (60 without any output, at once after an error, twice the estimate if there is one) and keeps running as `job-1`. The model gets the likely causes and what to check.
 - **`guard-job wait job-1`** waits for it, **`guard-job stop job-1`** stops it. They are commands for the same `bash` tool.
 - **When it ends**, its exit code and last lines are sent into the conversation and start a new turn. The model does not have to wait or poll.
-- **Reminders** come again when the output shows an error, or when the time the model named ("about 4 more minutes") has passed. A command that never printed anything, uses no CPU and was reminded about twice is stopped.
+- **Reminders** come again when the output shows an error, or when the time the model named ("about 4 more minutes") has passed. A command that never printed anything, uses no CPU and was reminded about twice is stopped; builds, tests, downloads and nix commands that build or run something are not.
 - **Samples**: commands expected to take 10 minutes or more and batch jobs need a small `sample` first. The same command is sent back for it once at most.
 - Output is limited as in Pi's own `bash`: the last 2,000 lines or 50 KB. All of it is then saved to a file, and the model gets the path.
 - `!command` typed by the user is left to Pi.
