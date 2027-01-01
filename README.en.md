@@ -31,7 +31,7 @@ In our tests, agents with the plugin got unstuck sooner and finished more tasks 
 
 ## Install
 
-Tested on macOS with DSH 0.4.0-rc.2 and Pi 1.12.0. Other versions and systems are untested.
+Tested on macOS with DSH 0.4.0-rc.2 and Pi 1.12.0. Pi 1.12.0 was also tested in Linux containers: Debian 12 and the official `nixos/nix` image. Other versions and systems are untested.
 
 ### DSH
 
@@ -103,7 +103,7 @@ Please report wrong refusals as an [issue](https://github.com/lij768423-svg/dsh-
 - The plugin can only remind. The model may not act on it.
 - Remote waits inside your own shell functions or scripts may get through.
 - On Pi, Python output piped into `head`, `grep -q` or `sed 1q` can still be reported with a wrong exit code.
-- Not tested on Linux.
+- On Linux only Pi was tested, and only in containers, not on a full NixOS system. DSH was not tested on Linux.
 - Pi's terminal interface has not been tested.
 
 ## More

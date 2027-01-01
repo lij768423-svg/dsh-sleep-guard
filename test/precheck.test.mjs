@@ -1,6 +1,7 @@
 // Code inside code, and waits for files: what is read out of a command, what is refused, what is let through.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -39,8 +40,10 @@ const BROKEN = [
   ["python3 - <<'E'\ndef f()\n  pass\nE", "py"], ["ssh h bash -s <<'E'\necho (a)\nE", "sh"], [`ssh h 'docker exec web python3 -c "print(\\"a)"'`, "py"],
   ["ssh h '" + `python3 -c "d={}; print(f\\"{d[\\"a\\"]\\")"'`, "py"],
 ];
+// An older Python cannot judge the f-strings of 3.12, and then nothing is said.
+const oldPython = process.platform !== "darwin" && !/ 3\.(?:1[2-9]|[2-9]\d)/.test(spawnSync("python3", ["--version"], { encoding: "utf8" }).stdout ?? "");
 for (const [command, ext] of BROKEN) {
-  test(`inner syntax: ${command.split("\n")[0]}`, async () => {
+  test(`inner syntax: ${command.split("\n")[0]}`, { skip: oldPython && command.includes('f\\"') && "needs Python 3.12" }, async () => {
     const check = session(), d = await check(command);
     assert.equal(d?.rule, "inner-syntax");
     const text = refusalText(d);

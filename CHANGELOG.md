@@ -1,11 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.5.5
 
+- **Pi on NixOS and other systems without `/bin/bash` or `/bin/ps`**: both are now looked up on `PATH` if the usual path does not exist; before, no command ran at all without `/bin/bash`. Where the usual path exists, as on macOS, nothing changes. Without any bash the error says so.
+- Pi: if `ps` is missing or does not know the options (busybox), the processor time counts as unknown, and no command is stopped because of it.
 - **nix**: building and fetching with `nix build`, `nix-build`, `nixos-rebuild switch`, `darwin-rebuild`, `home-manager switch`, `nix flake check`, `nix-env -i`, `nix profile install`, `nix-store -r`, and `nix develop`, `nix shell` or `nix-shell` without a command, now counts as a build: on DSH no reminder after 90 seconds, on Pi never stopped automatically and never called "not working".
 - A program that nix runs (`nix run`, `nix develop -c`, `nix shell -c`, `nix-shell --run`) may hang like any other, but the process of nix is also idle while its daemon prepares the environment. So on DSH it is reported once, after 150 seconds, and on Pi it is never stopped automatically. If the program is itself a build (`nix develop -c make`), it counts as one.
 - Reminders for nix say how to look at the builders of `nix-daemon` and to use `-L`, instead of asking whether the command uses CPU.
 - `make` without arguments and `bazel build` count as builds too.
+- Tested with DSH 0.4.0-rc.2 and Pi 1.12.0 on macOS, and with Pi 1.12.0 in Linux containers: Debian 12 and the official `nixos/nix` image (Nix 2.36.1). Not tested on a full NixOS system; DSH not tested on Linux.
 
 ## 0.5.4
 

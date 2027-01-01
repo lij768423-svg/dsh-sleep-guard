@@ -11,6 +11,7 @@ import { WATCH_DEFAULTS } from "../../lib/output.js";
 import { breakFixes, NESTED } from "../broken-fixes.mjs";
 import { createAdvised } from "../../pi/advised.mjs";
 import { createGuard, groupCpu } from "../../pi/runner.mjs";
+import { locate } from "../../lib/probe.js";
 
 const cwd = realpathSync(mkdtempSync(join(tmpdir(),"pi-advice-")));
 process.on("exit",() => rmSync(cwd,{recursive:true,force:true}));
@@ -63,7 +64,7 @@ test("a nested command that lost its quotes gets the script form with its output
 
 test("a task left in the background over ssh comes with a command that follows its log", async () => {
   const bin = join(cwd,"fakebin"); mkdirSync(bin,{recursive:true});
-  writeFileSync(join(bin,"ssh"),'#!/bin/bash\necho 4711\n',{mode:0o755});
+  writeFileSync(join(bin,"ssh"),'#!/usr/bin/env bash\necho 4711\n',{mode:0o755});
   const r = await world()(`PATH=${bin}:$PATH ssh box 'nohup ./job.sh > /srv/a.log 2>&1 & echo $!'`);
   assert.match(r.text,/直接跑这条[\s\S]*ssh -o ServerAliveInterval=15 box 'tail -n \+1 -F \/srv\/a\.log --pid=4711'/);
 });
@@ -438,7 +439,7 @@ test("nix: idle client, no output, the work in a process of another group: never
   // The client starts a builder in a session of its own and sleeps until that is done, as nix does with its daemon.
   const client = `#!${process.execPath}
 const {spawn} = require("node:child_process"), {existsSync} = require("node:fs"), done = process.argv[1]+"."+process.pid;
-spawn("/bin/bash",["-c",'while ((SECONDS<7)); do :; done; echo ok > "$0"',done],{detached:true,stdio:"ignore"}).unref();
+spawn("bash",["-c",'while ((SECONDS<7)); do :; done; echo ok > "$0"',done],{detached:true,stdio:"ignore"}).unref();
 const t = setInterval(() => { if (existsSync(done)) { clearInterval(t); console.log("/nix/store/built"); } },200);\n`;
   for (const name of ["nix","render"]) writeFileSync(join(bin,name),client,{mode:0o755});
   const make = () => { const log = [], run = world({againSec:0.5,lateSec:0.2},{},0.3,{mode:"rpc",ended:job => log.push(job.report()),notice:(job,text) => log.push(text)}); return {log,run}; };
@@ -453,4 +454,33 @@ const t = setInterval(() => { if (existsSync(done)) { clearInterval(t); console.
     for (const x of [a,b]) assert.deepEqual(x.run.running(),["job-1"]);
     for (const r of await Promise.all(waits)) { assert.equal(r.code,0); assert.match(r.text,/\/nix\/store\/built/); assert.doesNotMatch(r.text,/没有再等|没有在干活/); }
   } finally { for (const x of [a,b,c]) await x.run("guard-job stop job-1"); }
+});
+
+test("bash and ps: the usual path first, then PATH; without bash a clear error", async () => {
+  const dir = join(cwd,"path"), other = join(dir,"other"), script = (name,text,mode=0o755) => { const p = join(dir,name); writeFileSync(p,text,{mode}); return p; };
+  mkdirSync(join(other,"tool"),{recursive:true});
+  const tool = script("tool","#!/bin/sh\n"), usual = script("usual","#!/bin/sh\n"), before = process.env.PATH;
+  script("plain","text",0o644);
+  try {
+    process.env.PATH = [".","",other,dir].join(":"); // not relative to wherever a command runs; a directory of that name is no program
+    assert.equal(locate("tool",[usual]),usual);
+    assert.equal(locate("tool",["/nonexistent/tool"]),tool);
+    assert.equal(locate("plain",[]),undefined);
+    assert.equal(locate("nothing",["/nonexistent/nothing"]),undefined);
+  } finally { process.env.PATH = before; }
+  if (existsSync("/bin/bash")) assert.equal(locate("bash",["/bin/bash"]),"/bin/bash"); // on macOS never the one of Homebrew
+  const run = async (options) => { let text = ""; const r = await createGuard(options).run({command:"echo hi"},{cwd,ctx:{},output:x => { text += x; }}); return {...r,text}; };
+  assert.equal((await run({shell:() => locate("bash",[])})).text,"hi\n");
+  for (const [locale,re] of [["zh",/找不到 bash[\s\S]*PATH/],["en",/bash was not found[\s\S]*PATH/]]) { const r = await run({shell() {},locale:() => locale}); assert.equal(r.code,125); assert.match(r.message,re); }
+});
+
+test("a ps that is missing or does not know the options means the processor time is not known, and nothing is stopped for it", async () => {
+  const ps = (name,body) => { const p = join(cwd,name); writeFileSync(p,"#!/bin/sh\n"+body+"\n",{mode:0o755}); return p; };
+  assert.equal(groupCpu(7,ps("ps-good","printf '    7 00:01:05\\n    7   0:02.50\\n   70 00:09:00\\n'")),67.5);
+  assert.equal(groupCpu(8,join(cwd,"ps-good")),0); // the list is good and the group gone: whoever still holds the output is elsewhere
+  const bad = [ps("ps-refuses","echo \"ps: invalid option -- 'a'\" >&2; exit 1"),ps("ps-ignores","printf 'PID   USER     TIME  COMMAND\\n    7 root      0:00 sh\\n'"),ps("ps-empty","exit 0"),"/nonexistent/ps",undefined];
+  for (const p of bad) assert.equal(groupCpu(7,p ?? null),undefined,String(p));
+  const run = world({againSec:0.4,lateSec:0.2},{},0.3,{mode:"rpc",ended() {},notice() {},cpuOf:pid => groupCpu(pid,bad[1])});
+  assert.ok((await run(HANG)).running);
+  try { await delay(3000); assert.deepEqual(run.running(),["job-1"]); assert.doesNotMatch((await Promise.race([run("guard-job wait job-1"),delay(500,{text:""})])).text,/没有再等/); } finally { await run("guard-job stop job-1"); }
 });

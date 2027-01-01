@@ -218,7 +218,7 @@ DSH 用户可以加上这两条，不加也能用：
 
 ## 兼容性
 
-0.5.4 在 macOS 上测过 DSH 0.4.0-rc.2 和 Pi 1.12.0。
+0.5.5 在 macOS 上测过 DSH 0.4.0-rc.2 和 Pi 1.12.0，在 Linux 容器（Debian 12、`nixos/nix`）里测过 Pi 1.12.0。
 
 插件用到了 DSH 的内部接口：`tools/pre-execute`、`tools/execute`、`tools/post-execute`、`exec.concludeTurn()`，以及 `jobs`、`goals`、`agents`、`subagents` 服务。它还会包装 `jobs.wait()`，因为 DSH 没有公开的办法提前结束等待；卸载时恢复。升级 DSH 后，请看一眼审计日志，再用一个短的后台任务确认完成后能继续会话。
 

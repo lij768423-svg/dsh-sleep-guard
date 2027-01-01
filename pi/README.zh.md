@@ -6,7 +6,7 @@
 
 ## 安装
 
-需要 Pi 1.12.0，macOS，有 `/bin/bash`（没在 Linux 上测过）：
+需要 Pi 1.12.0 和 bash。优先用 `/bin/bash`，没有才从 `PATH` 里找，所以 NixOS 也能用。在 macOS 和 Linux 容器（Debian 12、官方 `nixos/nix` 镜像）里测过，没在完整的 NixOS 系统上测过：
 
 ```bash
 pi install git:github.com/lij768423-svg/dsh-sleep-guard    # 加 @<标签> 固定版本

@@ -3,6 +3,7 @@ import { constants } from "node:os";
 import { createHash } from "node:crypto";
 import { StringDecoder } from "node:string_decoder";
 import { explained, normalize, parseEstimate } from "../lib/advice.js";
+import { locate } from "../lib/probe.js";
 import { inspect } from "./inspect.mjs";
 import { forgiveHead } from "./pipes.mjs";
 import { TEXT } from "./text.mjs";
@@ -66,17 +67,19 @@ function lineSink(emit, clean, hideSecrets) {
   };
 }
 
-/** Seconds of processor time a process group has used, or undefined. */
-export function groupCpu(pgid) {
+/** Seconds of processor time a process group has used. Undefined when that cannot be told: no ps, or one that does not know these options (busybox). */
+export function groupCpu(pgid, ps=locate("ps",["/bin/ps"])) {
   try {
-    return execFileSync("/bin/ps",["-axo","pgid=,time="],{encoding:"utf8",timeout:2000}).split("\n").map(l => l.trim().split(/\s+/)).filter(([g]) => Number(g) === pgid)
-      .reduce((sum,[,t]) => sum+t.split(/[:-]/).reduce((a,x) => a*60+Number(x),0),0);
+    const rows = execFileSync(ps,["-axo","pgid=,time="],{encoding:"utf8",timeout:2000,stdio:["ignore","pipe","ignore"]}).split("\n").map(l => /^\s*(\d+)\s+(\d[\d:.-]*)\s*$/.exec(l)).filter(Boolean);
+    return rows.length ? rows.filter(([,g]) => Number(g) === pgid).reduce((sum,[,,t]) => sum+t.split(/[:-]/).reduce((a,x) => a*60+Number(x),0),0) : undefined;
   } catch { return undefined; }
 }
 
-function processRun({cwd, command, seconds, signal, emit, started, syntax, extendible, active, idleMs, locale, clean, hideSecrets}) {
+function processRun({cwd, command, seconds, signal, emit, started, syntax, extendible, active, idleMs, locale, clean, hideSecrets, shell}) {
   const t = TEXT[locale], cancelled = () => fail(t.cancelled,130);
   if (signal?.aborted) return Promise.resolve(cancelled());
+  const bash = shell();
+  if (!bash) return Promise.resolve(fail(t.bashMissing,125));
   const env = { ...process.env };
   for (const k of Object.keys(env))
     if (/^(BASH_ENV|ENV|SHELLOPTS|BASHOPTS|BASH_FUNC_.*|BASH_XTRACEFD|CDPATH)$/.test(k)) delete env[k];
@@ -84,7 +87,7 @@ function processRun({cwd, command, seconds, signal, emit, started, syntax, exten
     const args = ["--noprofile","--norc","-o","pipefail"];
     if (syntax) args.push("-n");
     args.push("-c",syntax ? command : forgiveHead(command));
-    const child = spawn("/bin/bash", args, {cwd, env, detached:true, stdio:["ignore","pipe","pipe"]});
+    const child = spawn(bash, args, {cwd, env, detached:true, stdio:["ignore","pipe","pipe"]});
     if (!syntax) started?.(child.pid);
     let stopped, spawnError, deadline, grace, closed = false, done = false, status;
     let syntaxError = "", noted = false, last = Date.now(), due = last + seconds*1000;
@@ -166,7 +169,7 @@ function processRun({cwd, command, seconds, signal, emit, started, syntax, exten
   });
 }
 
-export function createGuard({idleMs=15000, locale=() => "zh", hideSecrets=false}={}) {
+export function createGuard({idleMs=15000, locale=() => "zh", hideSecrets=false, shell=() => locate("bash",["/bin/bash"])}={}) {
   const failures = new Map(), asked = new Set(), active = new Set(), inflight = new Set();
   return {
     extend(seconds) {
@@ -191,7 +194,7 @@ export function createGuard({idleMs=15000, locale=() => "zh", hideSecrets=false}
         // Nobody asked for a sample here, so a pointless one is dropped instead of refused.
         if (same && (before || !long && !inspect(cwd,command,t,clean).batch)) sample = undefined;
         else if (same) return refuse(t.sameSample);
-        const opts = {cwd,signal,active,idleMs,emit,started,locale:language,clean,hideSecrets};
+        const opts = {cwd,signal,active,idleMs,emit,started,locale:language,clean,hideSecrets,shell};
         const phases = sample ? [sample,command] : [command];
         const plans = [];
         for (const cmd of phases) {

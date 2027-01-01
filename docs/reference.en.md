@@ -218,7 +218,7 @@ Optional, for DSH:
 
 ## Compatibility
 
-0.5.4 was tested on macOS with DSH 0.4.0-rc.2 and Pi 1.12.0.
+0.5.5 was tested on macOS with DSH 0.4.0-rc.2 and Pi 1.12.0, and in Linux containers (Debian 12, `nixos/nix`) with Pi 1.12.0.
 
 The plugin uses DSH internals: `tools/pre-execute`, `tools/execute`, `tools/post-execute`, `exec.concludeTurn()` and the `jobs`, `goals`, `agents` and `subagents` services. It also wraps `jobs.wait()`, because DSH has no public way to end a wait early, and restores it when unloaded. After a DSH upgrade, look at the audit log and check with a short background job that its end resumes the session.
 

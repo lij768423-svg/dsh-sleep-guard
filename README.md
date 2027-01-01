@@ -31,7 +31,7 @@
 
 ## 安装
 
-在 macOS 上测过 DSH 0.4.0-rc.2 和 Pi 1.12.0，其他版本和系统没测过。
+在 macOS 上测过 DSH 0.4.0-rc.2 和 Pi 1.12.0。Pi 1.12.0 还在 Linux 容器里测过：Debian 12 和官方的 `nixos/nix` 镜像。其他版本和系统没测过。
 
 ### DSH
 
@@ -103,7 +103,7 @@ Pi 写在 `~/.pi/agent/sleep-guard.json`：
 - 它只能提醒，模型不一定照做。
 - 写在自定义函数或脚本里的远程等待，可能漏拦。
 - 在 Pi 上，Python 的输出接 `head`、`grep -q` 或 `sed 1q` 时，仍可能误报错误码。
-- 没在 Linux 上测过。
+- 在 Linux 上只用容器测过 Pi，没在完整的 NixOS 系统上测过；DSH 没在 Linux 上测过。
 - Pi 的终端界面没测过。
 
 ## 更多

@@ -1,7 +1,7 @@
 // The sample check, pipes that end in head, and a named time next to server-like output, in both languages.
 import "./leftovers.mjs";
 import { strict as assert } from "node:assert";
-import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -51,7 +51,7 @@ each("the same command is sent back for a sample once at most", async (l, locale
 each("a command cut short by head has succeeded; a failure in front of head stays one", async (l, locale) => {
   const run = world(locale), long = "yes abcdefgh";
   for (const [c, text] of [[`${long} | head -1`, "abcdefgh\n"], [`${long} | head -n 1 && echo next`, "abcdefgh\nnext\n"], [`if ${long} | head -1; then echo yes; fi`, "abcdefgh\nyes\n"], [`x=$(${long} | head -1) && echo "$x"`, "abcdefgh\n"],
-    [`echo "<$(${long} | head -1)>"`, "<abcdefgh>\n"], [`${long} | cat | head -1 2>&1 # a comment; | head`, "abcdefgh\n"], [`${long} |\n  head -2 | tail -1`, "abcdefgh\n"], [`set -e; ${long} | LC_ALL=C /usr/bin/head -1; echo end`, "abcdefgh\nend\n"],
+    [`echo "<$(${long} | head -1)>"`, "<abcdefgh>\n"], [`${long} | cat | head -1 2>&1 # a comment; | head`, "abcdefgh\n"], [`${long} |\n  head -2 | tail -1`, "abcdefgh\n"], [`set -e; ${long} | LC_ALL=C ${existsSync("/usr/bin/head") ? "/usr/bin/" : ""}head -1; echo end`, "abcdefgh\nend\n"],
     [`for i in 1 2; do ${long} | head -1; done`, "abcdefgh\nabcdefgh\n"], [`while :; do echo l; done | head -1`, "l\n"], [`(${long} | head -1)`, "abcdefgh\n"], [`${long} | head -1 | while read a; do echo "$a!"; done; echo z`, "abcdefgh!\nz\n"],
     [`${long} | head -1; cat <<'EOF'\na | head -1\nEOF`, "abcdefgh\na | head -1\n"], [`echo 'a | head -1' "b | head"`, "a | head -1 b | head\n"]]) {
     const r = await run(c); assert.equal(r.code, 0, c + "\n" + r.all); assert.equal(r.text, text, c);

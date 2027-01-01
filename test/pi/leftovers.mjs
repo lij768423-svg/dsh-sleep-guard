@@ -10,7 +10,7 @@ cp.spawn = (...args) => {
   const child = spawn(...args);
   if (!args[2]?.detached || !child.pid) return child;
   if (!helper) {
-    helper = spawn("/bin/bash", ["--noprofile", "--norc", "-c", HELPER], { detached: true, stdio: ["pipe", "ignore", "ignore"] });
+    helper = spawn("bash", ["--noprofile", "--norc", "-c", HELPER], { detached: true, stdio: ["pipe", "ignore", "ignore"] });
     helper.stdin.on("error", () => {});
     helper.unref(); helper.stdin.unref();
   }

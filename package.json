@@ -1,6 +1,6 @@
 {
   "name": "dsh-sleep-guard",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "description": "Keeps coding agents from getting stuck on commands: refuses idle waits and huge searches, reminds about hanging or failing commands, and wakes the agent when a command ends. For DeepSeek Harness (DSH) and Pi.",
   "type": "module",
   "main": "lib/index.js",

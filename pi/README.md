@@ -6,7 +6,7 @@ Keeps [Pi](https://pi.dev) from getting stuck on commands. It replaces the `bash
 
 ## Install
 
-Pi 1.12.0 on macOS, with `/bin/bash` (not tested on Linux):
+Needs Pi 1.12.0 and bash: `/bin/bash`, or the one on `PATH` if that does not exist, as on NixOS. Tested on macOS and in Linux containers (Debian 12 and the official `nixos/nix` image), not on a full NixOS system:
 
 ```bash
 pi install git:github.com/lij768423-svg/dsh-sleep-guard    # add @<tag> to pin a version
